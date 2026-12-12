@@ -1,5 +1,5 @@
-import { setupCanvas } from '@/app.js';
-import { registerInterval } from '@/state/appState.js';
+import { setupCanvas } from '../app.js';
+import { registerInterval } from '../state/appState.js';
 
 // Store animation state in an object to ensure proper scoping
 const lorenzState = {
@@ -35,6 +35,7 @@ const drawLorenzAttractor = (c, context, points, time) => {
 
 export const drawLorenz = () => {
   let [c, context] = setupCanvas();
+  if (!c || !context) return;
 
   // initial position can't be (0,0,0), since it is a fixed point
   let initialPosition = {

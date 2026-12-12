@@ -2,7 +2,7 @@ import {
   get_random_color, 
   setupCanvas, 
   getQuantityOfDotsSelectedByUser 
-} from '@/app.js';
+} from '../app.js';
 
 const buildLine = (context, x, y, x1, y1, color) => {
   //build line from x,y to x1,y1
@@ -84,11 +84,3 @@ export const drawConnection = () => {
   // Draw the connections
   draw();
 };
-
-// Set up the button click handler when the DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-  const connectionButton = document.getElementById("button2");
-  if (connectionButton) {
-    connectionButton.addEventListener("click", drawConnection);
-  }
-});

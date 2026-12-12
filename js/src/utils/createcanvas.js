@@ -29,8 +29,8 @@ export function loadCanvas(id) {
         // Create and append a new canvas
         const canvas = document.createElement('canvas');
         canvas.id = 'main-canvas';
-        updateCanvasSize(canvas);
         container.appendChild(canvas);
+        updateCanvasSize(canvas);
         
         // Set up responsive resizing
         setupResizeObserver(container, canvas);
@@ -96,11 +96,13 @@ const handleResize = () => {
     }
 };
 
-// Use requestAnimationFrame to throttle resize events
-window.addEventListener('resize', () => {
+const onWindowResize = () => {
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(handleResize, 100);
-});
+};
+
+// Throttle resize events
+window.addEventListener('resize', onWindowResize);
 
 // Cleanup function to remove event listeners
 export function cleanup() {
@@ -108,7 +110,8 @@ export function cleanup() {
         resizeObserver.disconnect();
         resizeObserver = null;
     }
-    window.removeEventListener('resize', handleResize);
+    window.removeEventListener('resize', onWindowResize);
+    clearTimeout(resizeTimeout);
     div = null;
     canvasContainer = null;
 }

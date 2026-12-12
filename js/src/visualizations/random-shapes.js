@@ -1,5 +1,5 @@
-import { setupCanvas, get_random_color } from '@/app.js';
-import { registerInterval } from '@/state/appState.js';
+import { setupCanvas, get_random_color } from '../app.js';
+import { registerInterval } from '../state/appState.js';
 
 let myVarInterval = 0;
 let continueAnime = true;
@@ -110,6 +110,7 @@ const drawShapes = (c, context) => {
 
 const randomDrawing = () => {
   const [c, context] = setupCanvas();
+  if (!c || !context) return;
   myVarInterval = registerInterval(setInterval(() =>{ drawShapes(c, context) }, 240));
 }
 

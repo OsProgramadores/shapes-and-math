@@ -33,4 +33,6 @@ export const clearCanvas = (canvas, context) => {
     return;
   }
   context.clearRect(0, 0, canvas.width, canvas.height);
+  context.strokeStyle = '#000000';
+  context.fillStyle = '#000000';
 };

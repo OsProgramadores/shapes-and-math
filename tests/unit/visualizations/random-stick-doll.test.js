@@ -12,7 +12,7 @@ jest.unstable_mockModule('@/app.js', () => ({
 }));
 
 jest.unstable_mockModule('@/core/shapes/stick.js', () => ({
-  default: jest.fn().mockImplementation(() => ({
+  Stick: jest.fn().mockImplementation(() => ({
     draw: jest.fn(),
   })),
 }));

@@ -1,4 +1,4 @@
-import { get_random_color } from '../app.js';
+import { get_random_color } from '../../utils/color.js';
 import { Line } from './line.js';
 //Class stick provides a method to draw a 2 dimensional stick from a x and a y coordinate and a specific radius
 export class Stick {

@@ -1,6 +1,6 @@
-import { setupCanvas } from '@/app.js';
-import { Point } from '@/core/shapes/point.js';
-import { registerAnimationFrame, clearAllIntervals } from '@/state/appState.js';
+import { setupCanvas } from '../app.js';
+import { Point } from '../core/shapes/point.js';
+import { registerAnimationFrame } from '../state/appState.js';
 
 let continuaAnime = true;
 let toroide = null;
@@ -19,7 +19,7 @@ class Torus {
         this.numVertexes = 0;
         this.vertexQuantity = vertexQuantity;
         this.rotation = 0;
-        this.distance = 0;
+        this.distance = 700;
         this.init();
     }
     init() {
@@ -94,6 +94,8 @@ export const torusDraw = () => {
   const animate = () => {
     if (!continuaAnime) return;
     
+    w = canvas.width;
+    h = canvas.height;
     context.save();
     context.clearRect(0, 0, w, h);
     toroide.draw();

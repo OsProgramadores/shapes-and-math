@@ -9,9 +9,6 @@ export default {
     '**/tests/unit/**/*.test.js',
   ],
   transform: {},
-  transformIgnorePatterns: [
-    '/node_modules/(?!(.*)/)',
-  ],
   moduleFileExtensions: ['js', 'json', 'jsx', 'node', 'mjs'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   collectCoverage: false,
@@ -22,10 +19,6 @@ export default {
   ],
   coverageDirectory: 'coverage',
   coverageReporters: ['text', 'lcov'],
-  // Handle ESM modules
-  transform: {
-    '^.+\\.(js|jsx|mjs)$': 'babel-jest',
-  },
   // Setup for global test environment
   testEnvironmentOptions: {
     url: 'http://localhost',
