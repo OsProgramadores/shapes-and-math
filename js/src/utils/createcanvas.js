@@ -47,6 +47,8 @@ export function loadCanvas(id) {
         
         // Set up responsive resizing
         setupResizeObserver(container, canvas);
+        window.removeEventListener('resize', onWindowResize);
+        window.addEventListener('resize', onWindowResize);
         
         return canvas;
     } catch (error) {
@@ -134,9 +136,6 @@ const onWindowResize = () => {
     clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(handleResize, 100);
 };
-
-// Throttle resize events
-window.addEventListener('resize', onWindowResize);
 
 // Cleanup function to remove event listeners
 export function cleanup() {
