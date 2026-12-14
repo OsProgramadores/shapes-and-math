@@ -305,6 +305,47 @@ const drawBranch = (ctx, len, depth, angle, wind) => {
 };`,
     sourcePath: 'js/src/visualizations/fractal-tree.js',
   },
+
+  drawBezierCurve: {
+    title: 'Interactive Bézier Curves',
+    category: 'Math, Fractals & 3D',
+    summary:
+      'Lets you drag anchor and control handles directly on the canvas to reshape Cubic or Quadratic Bézier curves in real time while visualizing De Casteljau’s nested linear interpolation.',
+    concepts: [
+      'ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y) traces a smooth cubic curve pulled toward two control points.',
+      'ctx.setLineDash([6, 6]) draws dashed helper guides; Pointer Events + getBoundingClientRect() map touch/mouse coordinates onto the canvas.',
+      'De Casteljau’s algorithm repeatedly interpolates (lerp) adjacent segments at parameter t ∈ [0, 1] to find the exact point B(t) on the curve.',
+    ],
+    apis: [
+      { name: 'ctx.bezierCurveTo()', url: `${MDN_CTX}bezierCurveTo` },
+      { name: 'ctx.quadraticCurveTo()', url: `${MDN_CTX}quadraticCurveTo` },
+      { name: 'ctx.setLineDash()', url: `${MDN_CTX}setLineDash` },
+      { name: 'getBoundingClientRect()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect' },
+      { name: 'PointerEvent', url: 'https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent' },
+      { name: 'requestAnimationFrame()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame' },
+    ],
+    snippet: `// 1. Dashed control polygon
+ctx.setLineDash([6, 6]);
+ctx.beginPath();
+ctx.moveTo(p0.x, p0.y);
+ctx.lineTo(p1.x, p1.y);
+ctx.lineTo(p2.x, p2.y);
+ctx.lineTo(p3.x, p3.y);
+ctx.stroke();
+
+// 2. Smooth Cubic Bézier curve
+ctx.setLineDash([]);
+ctx.beginPath();
+ctx.moveTo(p0.x, p0.y);
+ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
+ctx.stroke();
+
+// 3. Map pointer event to canvas coordinates
+const rect = canvas.getBoundingClientRect();
+const x = event.clientX - rect.left;
+const y = event.clientY - rect.top;`,
+    sourcePath: 'js/src/visualizations/bezier-curve.js',
+  },
 };
 
 /**

@@ -116,6 +116,7 @@ export const initializeKeyboardShortcuts = ({
       6: 'button6',
       7: 'button7',
       8: 'button10',
+      9: 'button11',
     };
 
     if (SHORTCUT_VIZ_MAP[key]) {

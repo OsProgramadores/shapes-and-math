@@ -208,6 +208,20 @@
                             <span class="btn-label">Fractal Tree</span>
                             <span class="nav-live-dot" aria-hidden="true"></span>
                         </button>
+
+                        <button type="button" id="button11" class="button" aria-label="Bézier Curves" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="4" cy="18" r="2"></circle>
+                                <circle cx="20" cy="6" r="2"></circle>
+                                <circle cx="8" cy="5" r="1.75"></circle>
+                                <circle cx="16" cy="19" r="1.75"></circle>
+                                <path d="M5.5 16.5C7 9 17 15 18.5 7.5"></path>
+                                <line x1="4.7" y1="16" x2="7.5" y2="6.7" stroke-dasharray="2 2" opacity="0.55"></line>
+                                <line x1="19.3" y1="8" x2="16.5" y2="17.3" stroke-dasharray="2 2" opacity="0.55"></line>
+                            </svg>
+                            <span class="btn-label">Bézier Curves</span>
+                            <span class="nav-live-dot" aria-hidden="true"></span>
+                        </button>
                     </div>
                 </div>
             </nav>
@@ -310,6 +324,40 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Interactive Bézier Curves controls -->
+                <div class="param-group is-hidden" id="paramBezier">
+                    <div class="param-stack">
+                        <div>
+                            <div class="slider-label">
+                                <span>Curve Type</span>
+                            </div>
+                            <div class="segmented-control" role="group" aria-label="Bézier curve type">
+                                <button type="button" id="bezierCubicBtn" class="segmented-btn is-selected" aria-pressed="true">Cubic (4 pts)</button>
+                                <button type="button" id="bezierQuadBtn" class="segmented-btn" aria-pressed="false">Quadratic (3 pts)</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="slider-label">
+                                <label for="bezierTRange">Parameter t</label>
+                                <span class="slider-value" id="bezierTValue">0.50</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="0" max="1" step="0.01" value="0.50" class="slider" id="bezierTRange" aria-label="Bézier interpolation parameter t">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="slider-label">
+                                <label for="bezierSpeedRange">Animation Speed</label>
+                                <span class="slider-value" id="bezierSpeedValue">0.6x</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="0" max="2.0" step="0.2" value="0.6" class="slider" id="bezierSpeedRange" aria-label="Bézier animation speed">
+                            </div>
+                        </div>
+                        <button type="button" id="bezierResetBtn" class="param-action-btn">Reset Handles</button>
+                    </div>
+                </div>
             </section>
 
             <!-- Bottom Action Bar -->
@@ -362,7 +410,7 @@
                         <p class="empty-state-desc">Select any visualization from the sidebar to explore 2D geometry, animations, and 3D math rendered live on <code>&lt;canvas&gt;</code>.</p>
                         <div class="quick-start-pills">
                             <button type="button" class="quick-pill" data-trigger-button="button10">Try Fractal Tree</button>
-                            <button type="button" class="quick-pill" data-trigger-button="button6">Try Lorenz Attractor</button>
+                            <button type="button" class="quick-pill" data-trigger-button="button11">Try Bézier Curves</button>
                             <button type="button" class="quick-pill" data-trigger-button="button7">Try 3D Torus</button>
                         </div>
                     </div>
@@ -454,7 +502,7 @@
                 <ul class="shortcut-list">
                     <li class="shortcut-row">
                         <span>Switch visualizations</span>
-                        <span class="shortcut-keys"><kbd>1</kbd><span class="key-sep">–</span><kbd>8</kbd></span>
+                        <span class="shortcut-keys"><kbd>1</kbd><span class="key-sep">–</span><kbd>9</kbd></span>
                     </li>
                     <li class="shortcut-row">
                         <span>Stop / Resume animation</span>

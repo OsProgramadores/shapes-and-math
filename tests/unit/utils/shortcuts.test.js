@@ -39,6 +39,7 @@ describe('Keyboard Shortcuts Controller', () => {
       button6: createMockElement(),
       button7: createMockElement(),
       button10: createMockElement(),
+      button11: createMockElement(),
       button8: createMockElement(),
       button9: createMockElement(),
       buttonSave: createMockElement(),
@@ -85,6 +86,9 @@ describe('Keyboard Shortcuts Controller', () => {
 
     press('8');
     expect(elements.button10.click).toHaveBeenCalledTimes(1);
+
+    press('9');
+    expect(elements.button11.click).toHaveBeenCalledTimes(1);
 
     press(' ');
     expect(elements.button9.click).toHaveBeenCalledTimes(1);

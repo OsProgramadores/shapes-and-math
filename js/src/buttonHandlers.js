@@ -14,6 +14,16 @@ import {
   setFractalAngle,
   setFractalSway,
 } from './visualizations/fractal-tree.js';
+import {
+  drawBezierCurve,
+  stopBezierCurve,
+  teardownBezierCurve,
+  resumeBezierCurve,
+  setBezierType,
+  setBezierT,
+  setBezierSpeed,
+  resetBezierHandles,
+} from './visualizations/bezier-curve.js';
 
 // Import state management and UI helpers
 import { setLastFunction, clearAllIntervals } from './state/appState.js';
@@ -116,6 +126,17 @@ const ANIMATION_FUNCTIONS = {
     renderMode: 'requestAnimationFrame',
     paramPanel: 'fractal',
   },
+  drawBezierCurve: {
+    buttonId: 'button11',
+    start: drawBezierCurve,
+    stop: stopBezierCurve,
+    teardown: teardownBezierCurve,
+    resume: resumeBezierCurve,
+    label: 'Bézier Curves',
+    mode: 'running',
+    renderMode: 'Interactive · rAF',
+    paramPanel: 'bezier',
+  },
 };
 
 const BUTTON_MAP = {
@@ -127,16 +148,18 @@ const BUTTON_MAP = {
   button6: 'drawLorenz',
   button7: 'torusDraw',
   button10: 'drawFractalTree',
+  button11: 'drawBezierCurve',
 };
 
 let activeFuncName = null;
 let isPaused = false;
 
-const stopAllAnimations = () => {
-  Object.values(ANIMATION_FUNCTIONS).forEach(({ stop }) => {
-    if (typeof stop === 'function') {
+const stopAllAnimations = ({ teardown = false } = {}) => {
+  Object.values(ANIMATION_FUNCTIONS).forEach(({ stop, teardown: teardownFn }) => {
+    const fn = teardown && typeof teardownFn === 'function' ? teardownFn : stop;
+    if (typeof fn === 'function') {
       try {
-        stop();
+        fn();
       } catch (err) {
         console.error('Error in stop function:', err);
       }
@@ -239,6 +262,45 @@ const setupParameterControls = () => {
       setFractalSway(sway);
     });
   }
+
+  // Interactive Bézier Curve controls
+  const cubicBtn = document.getElementById('bezierCubicBtn');
+  const quadBtn = document.getElementById('bezierQuadBtn');
+  const selectBezierType = (type) => {
+    const isCubic = type === 'cubic';
+    cubicBtn?.classList?.toggle('is-selected', isCubic);
+    cubicBtn?.setAttribute?.('aria-pressed', String(isCubic));
+    quadBtn?.classList?.toggle('is-selected', !isCubic);
+    quadBtn?.setAttribute?.('aria-pressed', String(!isCubic));
+    setBezierType(type);
+  };
+  cubicBtn?.addEventListener('click', () => selectBezierType('cubic'));
+  quadBtn?.addEventListener('click', () => selectBezierType('quadratic'));
+
+  const bezierTSlider = document.getElementById('bezierTRange');
+  const bezierTOutput = document.getElementById('bezierTValue');
+  if (bezierTSlider) {
+    bezierTSlider.addEventListener('input', () => {
+      const t = Number.parseFloat(bezierTSlider.value);
+      if (bezierTOutput) bezierTOutput.textContent = t.toFixed(2);
+      setBezierT(t);
+    });
+  }
+
+  const bezierSpeedSlider = document.getElementById('bezierSpeedRange');
+  const bezierSpeedOutput = document.getElementById('bezierSpeedValue');
+  if (bezierSpeedSlider) {
+    bezierSpeedSlider.addEventListener('input', () => {
+      const speed = Number.parseFloat(bezierSpeedSlider.value);
+      if (bezierSpeedOutput) bezierSpeedOutput.textContent = `${speed.toFixed(1)}x`;
+      setBezierSpeed(speed);
+    });
+  }
+
+  const bezierResetBtn = document.getElementById('bezierResetBtn');
+  bezierResetBtn?.addEventListener('click', () => {
+    resetBezierHandles();
+  });
 };
 
 /**
@@ -267,8 +329,8 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
       const isAnimated = config.mode === 'running';
       console.log('Starting animation:', funcName);
 
-      // Stop any currently running animation before clearing and switching
-      stopAllAnimations();
+      // Stop & tear down any currently running animation before switching
+      stopAllAnimations({ teardown: true });
 
       // Clear the canvas and reset state
       clear();
@@ -306,6 +368,23 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
         const angleDeg = angleSlider ? Number.parseInt(angleSlider.value, 10) : 25;
         const sway = swaySlider ? Number.parseFloat(swaySlider.value) : 0.8;
         config.start({ depth, angleDeg, sway });
+      } else if (config.paramPanel === 'bezier') {
+        const quadBtn = document.getElementById('bezierQuadBtn');
+        const speedSlider = document.getElementById('bezierSpeedRange');
+        const tSlider = document.getElementById('bezierTRange');
+        const tOutput = document.getElementById('bezierTValue');
+        const type = quadBtn?.classList?.contains('is-selected') ? 'quadratic' : 'cubic';
+        const speed = speedSlider ? Number.parseFloat(speedSlider.value) : 0.6;
+        config.start({
+          type,
+          speed,
+          onTChange: (t) => {
+            if (tSlider && document.activeElement !== tSlider) {
+              tSlider.value = t.toFixed(2);
+            }
+            if (tOutput) tOutput.textContent = t.toFixed(2);
+          },
+        });
       } else {
         config.start();
       }
@@ -319,7 +398,7 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
   if (buttonClear) {
     buttonClear.addEventListener('click', () => {
       console.log('Clear canvas button clicked');
-      stopAllAnimations();
+      stopAllAnimations({ teardown: true });
       clear();
       activeFuncName = null;
       isPaused = false;
