@@ -18,6 +18,7 @@ import {
   updateCanvasHudDimensions,
 } from './utils/ui.js';
 import { initializeTheme } from './utils/theme.js';
+import { initializeLearnDrawer } from './utils/learnDrawer.js';
 
 // Re-export commonly used utilities for backward compatibility
 export { getRandomColor, get_random_color } from './utils/color.js';
@@ -36,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeTheme();
     initializeSlider();
     const drawer = initializeMobileDrawer();
+    initializeLearnDrawer();
 
     // Sync canvas HUD dimensions initially and on resize
     updateCanvasHudDimensions(getCanvasDimensions(canvas));

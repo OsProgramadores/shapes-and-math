@@ -18,6 +18,7 @@ import {
   showParameterPanel,
   updateActionButtons,
 } from './utils/ui.js';
+import { updateLearnDrawerContent } from './utils/learnDrawer.js';
 
 // Animation function registry with metadata for context-aware UI controls
 const ANIMATION_FUNCTIONS = {
@@ -236,6 +237,7 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
       updateCanvasHudMode(config.renderMode);
       showParameterPanel(config.paramPanel, config.label);
       updateActionButtons({ hasContent: true, canStopResume: isAnimated, isPaused: false });
+      updateLearnDrawerContent(funcName);
 
       if (config.paramPanel === 'interval') {
         syncIntervalSlider(config.defaultInterval);
@@ -273,6 +275,7 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
       updateCanvasHudMode('Idle');
       showParameterPanel('vertices', null);
       updateActionButtons({ hasContent: false, canStopResume: false, isPaused: false });
+      updateLearnDrawerContent(null);
       onAction?.();
     });
   }

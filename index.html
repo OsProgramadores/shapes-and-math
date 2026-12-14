@@ -47,6 +47,14 @@
                 <span id="statusText">Idle</span>
             </div>
 
+            <button type="button" id="learnToggleBtn" class="header-pill-btn" aria-label="Toggle Learn and Code drawer" aria-expanded="false" aria-controls="learnDrawer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                <span class="header-pill-label">Learn / Code</span>
+            </button>
+
             <button type="button" id="themeToggle" class="icon-button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="false">
                 <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="4"></circle>
@@ -311,6 +319,66 @@
                 </div>
             </div>
         </div>
+
+        <!-- Collapsible Educational "Canvas Explorer" Drawer -->
+        <div id="learnBackdrop" class="learn-backdrop" aria-hidden="true"></div>
+
+        <aside id="learnDrawer" class="learn-drawer" aria-label="Canvas Explorer: How it works" aria-hidden="true">
+            <div class="learn-drawer-header">
+                <div class="learn-heading-group">
+                    <span id="learnCategory" class="learn-category">Canvas Basics</span>
+                    <h2 id="learnTitle" class="learn-title">Getting Started with &lt;canvas&gt;</h2>
+                </div>
+                <button type="button" id="learnCloseBtn" class="icon-button" aria-label="Close Learn drawer" title="Close">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="learn-drawer-body">
+                <section class="learn-section">
+                    <h3 class="sidebar-section-title">How It Works</h3>
+                    <p id="learnSummary" class="learn-summary"></p>
+                    <ul id="learnConcepts" class="learn-concepts"></ul>
+                </section>
+
+                <section class="learn-section">
+                    <h3 class="sidebar-section-title">Canvas APIs Used <span class="learn-subtitle">(MDN Docs)</span></h3>
+                    <div id="learnApis" class="api-badges"></div>
+                </section>
+
+                <section class="learn-section">
+                    <div class="code-header">
+                        <h3 class="sidebar-section-title">Core Drawing Code</h3>
+                        <button type="button" id="learnCopyBtn" class="copy-code-btn" aria-label="Copy code snippet">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span id="learnCopyLabel">Copy</span>
+                        </button>
+                    </div>
+                    <pre class="code-block"><code id="learnCode"></code></pre>
+                </section>
+            </div>
+
+            <div class="learn-drawer-footer">
+                <a id="learnSourceLink" href="https://github.com/OsProgramadores/shapes-and-math" target="_blank" rel="noopener noreferrer" class="source-file-link">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    <span id="learnSourcePath">js/src/utils/canvas.js</span>
+                    <svg class="external-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
+        </aside>
     </main>
 
     <!-- JavaScript -->
