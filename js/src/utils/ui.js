@@ -65,6 +65,7 @@ const VIZ_BUTTON_IDS = [
   'button7',
   'button10',
   'button11',
+  'button12',
 ];
 
 /**
@@ -116,7 +117,7 @@ export const updateCanvasHudMode = (modeLabel) => {
 
 /**
  * Displays the parameter group relevant to the active visualization
- * @param {'vertices'|'interval'|'lorenz'|'torus'|'fractal'|'bezier'} panelType
+ * @param {'vertices'|'interval'|'lorenz'|'torus'|'fractal'|'bezier'|'spirograph'} panelType
  * @param {string|null} titleSuffix - Optional active visualization name
  */
 export const showParameterPanel = (panelType, titleSuffix = null) => {
@@ -127,6 +128,7 @@ export const showParameterPanel = (panelType, titleSuffix = null) => {
     torus: document.getElementById('paramTorus'),
     fractal: document.getElementById('paramFractal'),
     bezier: document.getElementById('paramBezier'),
+    spirograph: document.getElementById('paramSpirograph'),
   };
 
   Object.entries(panels).forEach(([key, el]) => {

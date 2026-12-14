@@ -222,6 +222,17 @@
                             <span class="btn-label">Bézier Curves</span>
                             <span class="nav-live-dot" aria-hidden="true"></span>
                         </button>
+
+                        <button type="button" id="button12" class="button" aria-label="Spirograph" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
+                                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"></ellipse>
+                                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"></ellipse>
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                            </svg>
+                            <span class="btn-label">Spirograph</span>
+                            <span class="nav-live-dot" aria-hidden="true"></span>
+                        </button>
                     </div>
                 </div>
             </nav>
@@ -356,6 +367,49 @@
                             </div>
                         </div>
                         <button type="button" id="bezierResetBtn" class="param-action-btn">Reset Handles</button>
+                    </div>
+                </div>
+
+                <!-- Spirograph controls -->
+                <div class="param-group is-hidden" id="paramSpirograph">
+                    <div class="param-stack">
+                        <div>
+                            <div class="slider-label">
+                                <label for="spiroOuterRange">Outer Radius (R)</label>
+                                <span class="slider-value" id="spiroOuterValue">160</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="60" max="220" step="5" value="160" class="slider" id="spiroOuterRange" aria-label="Spirograph outer circle radius">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="slider-label">
+                                <label for="spiroInnerRange">Inner Radius (r)</label>
+                                <span class="slider-value" id="spiroInnerValue">52</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="15" max="140" step="1" value="52" class="slider" id="spiroInnerRange" aria-label="Spirograph inner rolling circle radius">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="slider-label">
+                                <label for="spiroOffsetRange">Pen Offset (d)</label>
+                                <span class="slider-value" id="spiroOffsetValue">85</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="10" max="160" step="1" value="85" class="slider" id="spiroOffsetRange" aria-label="Spirograph pen offset distance">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="slider-label">
+                                <label for="spiroSpeedRange">Draw Speed</label>
+                                <span class="slider-value" id="spiroSpeedValue">4x</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="1" max="12" step="1" value="4" class="slider" id="spiroSpeedRange" aria-label="Spirograph draw speed">
+                            </div>
+                        </div>
+                        <button type="button" id="spiroRandomBtn" class="param-action-btn">Randomize Pattern</button>
                     </div>
                 </div>
             </section>
@@ -502,7 +556,7 @@
                 <ul class="shortcut-list">
                     <li class="shortcut-row">
                         <span>Switch visualizations</span>
-                        <span class="shortcut-keys"><kbd>1</kbd><span class="key-sep">–</span><kbd>9</kbd></span>
+                        <span class="shortcut-keys"><kbd>1</kbd><span class="key-sep">–</span><kbd>9</kbd><span class="key-sep">,</span><kbd>0</kbd></span>
                     </li>
                     <li class="shortcut-row">
                         <span>Stop / Resume animation</span>

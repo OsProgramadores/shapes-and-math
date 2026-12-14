@@ -20,6 +20,7 @@ Email: [mpinheir@gmail.com](mailto:mpinheir@gmail.com "Email")
 - **3D Torus**: Interactive 3D torus visualization with rotation and mesh detail controls
 - **Fractal Tree**: Recursive Canvas transform tree (`translate`/`rotate`/`save`/`restore`) with live depth, branch angle, and wind sway controls
 - **Interactive Bézier Curves**: Draggable Cubic and Quadratic Bézier curve playground with De Casteljau tangent construction (`bezierCurveTo`, `quadraticCurveTo`, `setLineDash`, Pointer Events)
+- **Spirograph (Hypotrochoid)**: Glowing parametric geometric curves with live radius/offset/speed sliders, pattern randomizer, and GCD-computed closed periods (`lineWidth`, `lineCap`, `shadowBlur`, `requestAnimationFrame`)
 
 ### Controls & Studio Features
 - **Dark / Light Theme**: Studio dark theme by default with a light theme toggle (saved in `localStorage`)
@@ -27,7 +28,7 @@ Email: [mpinheir@gmail.com](mailto:mpinheir@gmail.com "Email")
 - **Stop / Resume, Clear & Save PNG**: Pause animations in place, clear the stage, or download your canvas artwork as a PNG
 - **Learn / Code Explorer Drawer**: Inspect how each visualization works, browse linked MDN Canvas API docs, and copy syntax-highlighted code snippets
 - **HiDPI Canvas & Responsive Layout**: Crisp Retina scaling with a slide-over control drawer on mobile
-- **Keyboard Shortcuts**: Press `1`–`9` to switch visualizations, `Space` to stop/resume, `C` to clear, `S` to save PNG, `L` to toggle Learn/Code, `D` to toggle theme, and `?` to view all shortcuts
+- **Keyboard Shortcuts**: Press `1`–`9`, `0` to switch visualizations, `Space` to stop/resume, `C` to clear, `S` to save PNG, `L` to toggle Learn/Code, `D` to toggle theme, and `?` to view all shortcuts
 
 ## Development
 

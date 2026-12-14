@@ -346,6 +346,43 @@ const x = event.clientX - rect.left;
 const y = event.clientY - rect.top;`,
     sourcePath: 'js/src/visualizations/bezier-curve.js',
   },
+
+  drawSpirograph: {
+    title: 'Spirograph (Hypotrochoid)',
+    category: 'Math, Fractals & 3D',
+    summary:
+      'Traces a parametric hypotrochoid curve — the path of a pen attached to a small circle rolling inside a larger fixed circle — with luminous glow and smooth HSL color cycling.',
+    concepts: [
+      'Parametric equations compute (x, y) from angle θ using outer radius R, inner radius r, and pen offset d.',
+      'The exact closing period equals 2π × (r / gcd(R, r)), determined via the greatest common divisor.',
+      'Combining ctx.lineWidth, ctx.lineCap = "round", and ctx.shadowBlur creates glowing progressive strokes across frames without clearing.',
+    ],
+    apis: [
+      { name: 'ctx.lineWidth', url: `${MDN_CTX}lineWidth` },
+      { name: 'ctx.lineCap', url: `${MDN_CTX}lineCap` },
+      { name: 'ctx.shadowBlur', url: `${MDN_CTX}shadowBlur` },
+      { name: 'ctx.shadowColor', url: `${MDN_CTX}shadowColor` },
+      { name: 'requestAnimationFrame()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame' },
+    ],
+    snippet: `// Hypotrochoid parametric equations
+const diff = R - r;
+const ratio = diff / r;
+const x = cx + (diff * Math.cos(theta) + d * Math.cos(ratio * theta)) * scale;
+const y = cy + (diff * Math.sin(theta) - d * Math.sin(ratio * theta)) * scale;
+
+// Glowing rainbow segment traced progressively per frame
+const color = \`hsl(\${(theta * 28) % 360}, 88%, 62%)\`;
+ctx.beginPath();
+ctx.moveTo(prev.x, prev.y);
+ctx.lineTo(x, y);
+ctx.lineWidth = 2;
+ctx.lineCap = 'round';
+ctx.strokeStyle = color;
+ctx.shadowColor = color;
+ctx.shadowBlur = 8;
+ctx.stroke();`,
+    sourcePath: 'js/src/visualizations/spirograph.js',
+  },
 };
 
 /**

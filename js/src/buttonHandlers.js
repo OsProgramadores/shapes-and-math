@@ -24,6 +24,14 @@ import {
   setBezierSpeed,
   resetBezierHandles,
 } from './visualizations/bezier-curve.js';
+import {
+  drawSpirograph,
+  stopSpirograph,
+  resumeSpirograph,
+  setSpirographParams,
+  setSpirographSpeed,
+  randomizeSpirograph,
+} from './visualizations/spirograph.js';
 
 // Import state management and UI helpers
 import { setLastFunction, clearAllIntervals } from './state/appState.js';
@@ -137,6 +145,16 @@ const ANIMATION_FUNCTIONS = {
     renderMode: 'Interactive · rAF',
     paramPanel: 'bezier',
   },
+  drawSpirograph: {
+    buttonId: 'button12',
+    start: drawSpirograph,
+    stop: stopSpirograph,
+    resume: resumeSpirograph,
+    label: 'Spirograph',
+    mode: 'running',
+    renderMode: 'requestAnimationFrame',
+    paramPanel: 'spirograph',
+  },
 };
 
 const BUTTON_MAP = {
@@ -149,6 +167,7 @@ const BUTTON_MAP = {
   button7: 'torusDraw',
   button10: 'drawFractalTree',
   button11: 'drawBezierCurve',
+  button12: 'drawSpirograph',
 };
 
 let activeFuncName = null;
@@ -301,6 +320,60 @@ const setupParameterControls = () => {
   bezierResetBtn?.addEventListener('click', () => {
     resetBezierHandles();
   });
+
+  // Spirograph controls
+  const spiroOuterSlider = document.getElementById('spiroOuterRange');
+  const spiroOuterOutput = document.getElementById('spiroOuterValue');
+  const spiroInnerSlider = document.getElementById('spiroInnerRange');
+  const spiroInnerOutput = document.getElementById('spiroInnerValue');
+  const spiroOffsetSlider = document.getElementById('spiroOffsetRange');
+  const spiroOffsetOutput = document.getElementById('spiroOffsetValue');
+  const spiroSpeedSlider = document.getElementById('spiroSpeedRange');
+  const spiroSpeedOutput = document.getElementById('spiroSpeedValue');
+  const spiroRandomBtn = document.getElementById('spiroRandomBtn');
+
+  const syncSpiroParamSliders = ({ outerR, innerR, penOffset }) => {
+    if (spiroOuterSlider) spiroOuterSlider.value = String(outerR);
+    if (spiroOuterOutput) spiroOuterOutput.textContent = String(outerR);
+    if (spiroInnerSlider) spiroInnerSlider.value = String(innerR);
+    if (spiroInnerOutput) spiroInnerOutput.textContent = String(innerR);
+    if (spiroOffsetSlider) spiroOffsetSlider.value = String(penOffset);
+    if (spiroOffsetOutput) spiroOffsetOutput.textContent = String(penOffset);
+  };
+
+  spiroOuterSlider?.addEventListener('input', () => {
+    const outerR = Number.parseInt(spiroOuterSlider.value, 10);
+    if (spiroOuterOutput) spiroOuterOutput.textContent = String(outerR);
+    setSpirographParams({ outerR });
+  });
+
+  spiroInnerSlider?.addEventListener('input', () => {
+    const innerR = Number.parseInt(spiroInnerSlider.value, 10);
+    if (spiroInnerOutput) spiroInnerOutput.textContent = String(innerR);
+    setSpirographParams({ innerR });
+  });
+
+  spiroOffsetSlider?.addEventListener('input', () => {
+    const penOffset = Number.parseInt(spiroOffsetSlider.value, 10);
+    if (spiroOffsetOutput) spiroOffsetOutput.textContent = String(penOffset);
+    setSpirographParams({ penOffset });
+  });
+
+  spiroSpeedSlider?.addEventListener('input', () => {
+    const speed = Number.parseInt(spiroSpeedSlider.value, 10);
+    if (spiroSpeedOutput) spiroSpeedOutput.textContent = `${speed}x`;
+    setSpirographSpeed(speed);
+  });
+
+  spiroRandomBtn?.addEventListener('click', () => {
+    const next = randomizeSpirograph();
+    syncSpiroParamSliders(next);
+    isPaused = false;
+    setActiveNavButton('button12', true);
+    updateStatusBadge('running', 'Spirograph · Running');
+    updateCanvasHudMode('requestAnimationFrame');
+    updateActionButtons({ hasContent: true, canStopResume: true, isPaused: false });
+  });
 };
 
 /**
@@ -385,6 +458,16 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
             if (tOutput) tOutput.textContent = t.toFixed(2);
           },
         });
+      } else if (config.paramPanel === 'spirograph') {
+        const outerSlider = document.getElementById('spiroOuterRange');
+        const innerSlider = document.getElementById('spiroInnerRange');
+        const offsetSlider = document.getElementById('spiroOffsetRange');
+        const speedSlider = document.getElementById('spiroSpeedRange');
+        const outerR = outerSlider ? Number.parseInt(outerSlider.value, 10) : 160;
+        const innerR = innerSlider ? Number.parseInt(innerSlider.value, 10) : 52;
+        const penOffset = offsetSlider ? Number.parseInt(offsetSlider.value, 10) : 85;
+        const speed = speedSlider ? Number.parseInt(speedSlider.value, 10) : 4;
+        config.start({ outerR, innerR, penOffset, speed });
       } else {
         config.start();
       }
