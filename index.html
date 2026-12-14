@@ -87,94 +87,179 @@
                 </button>
             </div>
 
-            <div class="slider-container">
-                <div class="slider-label">
-                    <label for="myRange">Number of Vertices</label>
-                    <span class="slider-value" id="sliderValue">50</span>
-                </div>
-                <div class="slider-wrapper">
-                    <input type="range" min="3" max="100" value="50" class="slider" id="myRange" aria-label="Number of vertices">
-                </div>
-            </div>
-
             <nav class="nav-section" aria-label="Visualizations">
-                <p class="sidebar-section-title">Visualizations</p>
-                <div class="button-group">
-                    <button type="button" id="button1" class="button" aria-label="Draw Path" aria-pressed="false">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="5" cy="18" r="2"></circle>
-                            <circle cx="12" cy="6" r="2"></circle>
-                            <circle cx="19" cy="16" r="2"></circle>
-                            <path d="M6.2 16.3 10.9 7.8"></path>
-                            <path d="M13.2 7.6 17.8 14.4"></path>
-                        </svg>
-                        <span>Draw Path</span>
-                    </button>
+                <div class="nav-group">
+                    <p class="sidebar-section-title">Static Geometry</p>
+                    <div class="button-group">
+                        <button type="button" id="button1" class="button" aria-label="Draw Path" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="5" cy="18" r="2"></circle>
+                                <circle cx="12" cy="6" r="2"></circle>
+                                <circle cx="19" cy="16" r="2"></circle>
+                                <path d="M6.2 16.3 10.9 7.8"></path>
+                                <path d="M13.2 7.6 17.8 14.4"></path>
+                            </svg>
+                            <span class="btn-label">Draw Path</span>
+                        </button>
 
-                    <button type="button" id="button2" class="button" aria-label="Draw Connections" aria-pressed="false">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="6" cy="6" r="2"></circle>
-                            <circle cx="18" cy="6" r="2"></circle>
-                            <circle cx="6" cy="18" r="2"></circle>
-                            <circle cx="18" cy="18" r="2"></circle>
-                            <line x1="8" y1="6" x2="16" y2="6"></line>
-                            <line x1="6" y1="8" x2="6" y2="16"></line>
-                            <line x1="18" y1="8" x2="18" y2="16"></line>
-                            <line x1="8" y1="18" x2="16" y2="18"></line>
-                            <line x1="7.5" y1="7.5" x2="16.5" y2="16.5"></line>
-                            <line x1="16.5" y1="7.5" x2="7.5" y2="16.5"></line>
-                        </svg>
-                        <span>Connections</span>
-                    </button>
+                        <button type="button" id="button2" class="button" aria-label="Draw Connections" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="6" cy="6" r="2"></circle>
+                                <circle cx="18" cy="6" r="2"></circle>
+                                <circle cx="6" cy="18" r="2"></circle>
+                                <circle cx="18" cy="18" r="2"></circle>
+                                <line x1="8" y1="6" x2="16" y2="6"></line>
+                                <line x1="6" y1="8" x2="6" y2="16"></line>
+                                <line x1="18" y1="8" x2="18" y2="16"></line>
+                                <line x1="8" y1="18" x2="16" y2="18"></line>
+                                <line x1="7.5" y1="7.5" x2="16.5" y2="16.5"></line>
+                                <line x1="16.5" y1="7.5" x2="7.5" y2="16.5"></line>
+                            </svg>
+                            <span class="btn-label">Connections</span>
+                        </button>
+                    </div>
+                </div>
 
-                    <button type="button" id="button3" class="button" aria-label="Random Shapes" aria-pressed="false">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="8" cy="8" r="4"></circle>
-                            <polygon points="16 11 21 20 11 20 16 11"></polygon>
-                            <rect x="3" y="15" width="5" height="5" rx="1"></rect>
-                        </svg>
-                        <span>Random Shapes</span>
-                    </button>
+                <div class="nav-group">
+                    <p class="sidebar-section-title">2D Animations</p>
+                    <div class="button-group">
+                        <button type="button" id="button3" class="button" aria-label="Random Shapes" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="8" cy="8" r="4"></circle>
+                                <polygon points="16 11 21 20 11 20 16 11"></polygon>
+                                <rect x="3" y="15" width="5" height="5" rx="1"></rect>
+                            </svg>
+                            <span class="btn-label">Random Shapes</span>
+                            <span class="nav-live-dot" aria-hidden="true"></span>
+                        </button>
 
-                    <button type="button" id="button4" class="button" aria-label="Stick Figures" aria-pressed="false">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="5" r="2.5"></circle>
-                            <path d="M12 7.5V15"></path>
-                            <path d="M7.5 11.5 12 9.5l4.5 2"></path>
-                            <path d="M8.5 20.5 12 15l3.5 5.5"></path>
-                        </svg>
-                        <span>Stick Figures</span>
-                    </button>
+                        <button type="button" id="button4" class="button" aria-label="Stick Figures" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="5" r="2.5"></circle>
+                                <path d="M12 7.5V15"></path>
+                                <path d="M7.5 11.5 12 9.5l4.5 2"></path>
+                                <path d="M8.5 20.5 12 15l3.5 5.5"></path>
+                            </svg>
+                            <span class="btn-label">Stick Figures</span>
+                            <span class="nav-live-dot" aria-hidden="true"></span>
+                        </button>
 
-                    <button type="button" id="button5" class="button" aria-label="Boxes" aria-pressed="false">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="11" height="11" rx="1.5"></rect>
-                            <rect x="10" y="10" width="11" height="11" rx="1.5"></rect>
-                        </svg>
-                        <span>Boxes</span>
-                    </button>
+                        <button type="button" id="button5" class="button" aria-label="Boxes" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="11" height="11" rx="1.5"></rect>
+                                <rect x="10" y="10" width="11" height="11" rx="1.5"></rect>
+                            </svg>
+                            <span class="btn-label">Boxes</span>
+                            <span class="nav-live-dot" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </div>
 
-                    <button type="button" id="button6" class="button" aria-label="Lorenz Attractor" aria-pressed="false">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 12c-2-3.5-7-3.5-7 0s5 3.5 7 0c2-3.5 7-3.5 7 0s-5 3.5-7 0Z"></path>
-                            <path d="M12 12c-3-6-9-6-9 0s6 6 9 0c3-6 9-6 9 0s-6 6-9 0Z" opacity="0.45"></path>
-                        </svg>
-                        <span>Lorenz Attractor</span>
-                    </button>
+                <div class="nav-group">
+                    <p class="sidebar-section-title">Math &amp; 3D</p>
+                    <div class="button-group">
+                        <button type="button" id="button6" class="button" aria-label="Lorenz Attractor" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 12c-2-3.5-7-3.5-7 0s5 3.5 7 0c2-3.5 7-3.5 7 0s-5 3.5-7 0Z"></path>
+                                <path d="M12 12c-3-6-9-6-9 0s6 6 9 0c3-6 9-6 9 0s-6 6-9 0Z" opacity="0.45"></path>
+                            </svg>
+                            <span class="btn-label">Lorenz Attractor</span>
+                            <span class="nav-live-dot" aria-hidden="true"></span>
+                        </button>
 
-                    <button type="button" id="button7" class="button" aria-label="3D Torus" aria-pressed="false">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <ellipse cx="12" cy="12" rx="9" ry="5.5"></ellipse>
-                            <ellipse cx="12" cy="12" rx="4" ry="2"></ellipse>
-                            <path d="M12 6.5c2.5 0 4.5 2.5 4.5 5.5s-2 5.5-4.5 5.5" opacity="0.5"></path>
-                        </svg>
-                        <span>3D Torus</span>
-                    </button>
+                        <button type="button" id="button7" class="button" aria-label="3D Torus" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="12" cy="12" rx="9" ry="5.5"></ellipse>
+                                <ellipse cx="12" cy="12" rx="4" ry="2"></ellipse>
+                                <path d="M12 6.5c2.5 0 4.5 2.5 4.5 5.5s-2 5.5-4.5 5.5" opacity="0.5"></path>
+                            </svg>
+                            <span class="btn-label">3D Torus</span>
+                            <span class="nav-live-dot" aria-hidden="true"></span>
+                        </button>
+                    </div>
                 </div>
             </nav>
 
+            <!-- Context-Aware Parameters Card -->
+            <section class="slider-container params-card" aria-label="Visualization parameters">
+                <div class="params-header">
+                    <span class="sidebar-section-title" id="paramsTitle">Parameters</span>
+                </div>
+
+                <!-- Vertices control (Draw Path & Connections) -->
+                <div class="param-group" id="paramVertices">
+                    <div class="slider-label">
+                        <label for="myRange">Number of Vertices</label>
+                        <span class="slider-value" id="sliderValue">50</span>
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" min="3" max="100" value="50" class="slider" id="myRange" aria-label="Number of vertices">
+                    </div>
+                    <p class="param-hint" id="verticesHint">Used by Draw Path &amp; Connections</p>
+                </div>
+
+                <!-- Interval speed control (Random Shapes, Stick Figures, Boxes) -->
+                <div class="param-group is-hidden" id="paramInterval">
+                    <div class="slider-label">
+                        <label for="intervalRange">Draw Interval</label>
+                        <span class="slider-value" id="intervalValue">240 ms</span>
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" min="50" max="1500" step="10" value="240" class="slider" id="intervalRange" aria-label="Animation interval in milliseconds">
+                    </div>
+                    <p class="param-hint">Lower values draw shapes faster</p>
+                </div>
+
+                <!-- Lorenz speed control -->
+                <div class="param-group is-hidden" id="paramLorenz">
+                    <div class="slider-label">
+                        <label for="lorenzSpeedRange">Step Speed</label>
+                        <span class="slider-value" id="lorenzSpeedValue">10 pts</span>
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" min="1" max="50" step="1" value="10" class="slider" id="lorenzSpeedRange" aria-label="Lorenz points drawn per frame">
+                    </div>
+                    <p class="param-hint">Points plotted per animation tick</p>
+                </div>
+
+                <!-- 3D Torus controls -->
+                <div class="param-group is-hidden" id="paramTorus">
+                    <div class="param-stack">
+                        <div>
+                            <div class="slider-label">
+                                <label for="torusDetailRange">Mesh Detail</label>
+                                <span class="slider-value" id="torusDetailValue">20</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="8" max="36" step="2" value="20" class="slider" id="torusDetailRange" aria-label="Torus mesh vertex density">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="slider-label">
+                                <label for="torusSpeedRange">Rotation Speed</label>
+                                <span class="slider-value" id="torusSpeedValue">1.0x</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="0.2" max="3.0" step="0.2" value="1.0" class="slider" id="torusSpeedRange" aria-label="Torus rotation speed multiplier">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Action Bar -->
             <div class="action-buttons">
-                <button type="button" id="button8" class="button button-clear" aria-label="Clear Canvas">
+                <button type="button" id="button9" class="button button-stop" aria-label="Stop Animation" disabled>
+                    <svg class="btn-icon icon-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                    </svg>
+                    <svg class="btn-icon icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                    <span id="stopResumeLabel">Stop</span>
+                </button>
+
+                <button type="button" id="button8" class="button button-clear" aria-label="Clear Canvas" disabled>
                     <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 6h18"></path>
                         <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
@@ -182,17 +267,49 @@
                     </svg>
                     <span>Clear</span>
                 </button>
-                <button type="button" id="button9" class="button button-stop" aria-label="Stop Animation">
+
+                <button type="button" id="buttonSave" class="button button-save" aria-label="Save Canvas as PNG" disabled>
                     <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
                     </svg>
-                    <span>Stop</span>
+                    <span>Save PNG</span>
                 </button>
             </div>
         </aside>
 
         <div class="main-content">
-            <div id="divCanvas"></div>
+            <div class="canvas-stage">
+                <div id="divCanvas"></div>
+
+                <!-- Empty-State Overlay -->
+                <div id="canvasEmptyState" class="canvas-empty-state">
+                    <div class="empty-state-card">
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                                <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                                <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+                            </svg>
+                        </div>
+                        <h2 class="empty-state-title">HTML5 Canvas Playground</h2>
+                        <p class="empty-state-desc">Select any visualization from the sidebar to explore 2D geometry, animations, and 3D math rendered live on <code>&lt;canvas&gt;</code>.</p>
+                        <div class="quick-start-pills">
+                            <button type="button" class="quick-pill" data-trigger-button="button1">Try Draw Path</button>
+                            <button type="button" class="quick-pill" data-trigger-button="button6">Try Lorenz Attractor</button>
+                            <button type="button" class="quick-pill" data-trigger-button="button7">Try 3D Torus</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Canvas HUD Pill -->
+                <div id="canvasHud" class="canvas-hud" aria-label="Canvas metrics">
+                    <span id="hudDimensions">0 &times; 0 px</span>
+                    <span class="hud-sep" aria-hidden="true">&middot;</span>
+                    <span id="hudMode">Idle</span>
+                </div>
+            </div>
         </div>
     </main>
 

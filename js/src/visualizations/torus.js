@@ -2,6 +2,7 @@ import { setupCanvas } from '../app.js';
 import { Point } from '../core/shapes/point.js';
 import { registerAnimationFrame } from '../state/appState.js';
 import { getCanvasPalette } from '../utils/theme.js';
+import { getCanvasDimensions } from '../utils/canvas.js';
 
 let continuaAnime = true;
 let toroide = null;
@@ -9,6 +10,8 @@ let w = 0;
 let h = 0;
 let context = null;
 let animationFrameId = null;
+let currentVertexQuantity = 20;
+let rotationSpeedMultiplier = 1.0;
 const pi = Math.PI;
 
 class Torus {
@@ -61,15 +64,18 @@ class Torus {
         }
     }
     update() {
-        this.rotation += pi / 360.0;
+        this.rotation += (pi / 360.0) * rotationSpeedMultiplier;
         this.distance = 700;
     }
 }
 // The main function to draw the torus
-export const torusDraw = () => {
+export const torusDraw = ({ vertexQuantity = currentVertexQuantity, speedMultiplier = rotationSpeedMultiplier } = {}) => {
   // If animation is already running, just keep it running
   if (continuaAnime && animationFrameId) return;
   
+  currentVertexQuantity = vertexQuantity;
+  rotationSpeedMultiplier = speedMultiplier;
+
   // Reset animation flag
   continuaAnime = true;
   
@@ -77,14 +83,17 @@ export const torusDraw = () => {
   const [canvas, ctx] = setupCanvas();
   if (!canvas || !ctx) return;
   
-  // Set global variables
+  // Set global variables using logical CSS dimensions for HiDPI sharpness
   context = ctx;
-  w = canvas.width;
-  h = canvas.height;
+  const dims = getCanvasDimensions(canvas);
+  w = dims.width;
+  h = dims.height;
   
-  // Initialize torus if not already done
-  if (!toroide) {
-    toroide = new Torus();
+  // Initialize torus if not already done or if vertex density changed
+  if (!toroide || toroide.vertexQuantity !== currentVertexQuantity) {
+    const prevRotation = toroide ? toroide.rotation : 0;
+    toroide = new Torus(10, 20, currentVertexQuantity);
+    toroide.rotation = prevRotation;
   }
   
   // Only clear the canvas if we're not resuming a paused animation
@@ -96,8 +105,9 @@ export const torusDraw = () => {
   const animate = () => {
     if (!continuaAnime) return;
     
-    w = canvas.width;
-    h = canvas.height;
+    const currentDims = getCanvasDimensions(canvas);
+    w = currentDims.width;
+    h = currentDims.height;
     context.save();
     context.clearRect(0, 0, w, h);
     toroide.draw();
@@ -108,6 +118,26 @@ export const torusDraw = () => {
   };
   
   animate();
+};
+
+export const setTorusDetail = (vertexQuantity) => {
+  const nextQty = Math.max(6, Math.min(40, Number(vertexQuantity) || 20));
+  currentVertexQuantity = nextQty;
+  if (toroide) {
+    const prevRotation = toroide.rotation;
+    toroide = new Torus(10, 20, nextQty);
+    toroide.rotation = prevRotation;
+    if (!continuaAnime && context) {
+      context.save();
+      context.clearRect(0, 0, w, h);
+      toroide.draw();
+      context.restore();
+    }
+  }
+};
+
+export const setTorusSpeed = (speedMultiplier) => {
+  rotationSpeedMultiplier = Math.max(0.1, Number(speedMultiplier) || 1.0);
 };
 
 // Function to stop the animation

@@ -4,14 +4,14 @@ import {
 } from '../app.js';
 import { Stick } from '../core/shapes/stick.js';
 import { registerInterval } from '../state/appState.js';
+import { getCanvasDimensions } from '../utils/canvas.js';
 
 let myVarInterval = 0;
 let continueAnime = true;
+let currentIntervalMs = 1000;
 
 const drawRandomStick = (c, context) => {
-
-  const windowWidth = c.width;
-  const  windowHeight = c.height;
+  const { width: windowWidth, height: windowHeight } = getCanvasDimensions(c);
   let x1 = Math.floor((Math.random() * windowWidth) + 1);
   let y1 = Math.floor((Math.random() * windowHeight) + 1);
 
@@ -30,9 +30,10 @@ const stick = () => {
 const stop = () => { continueAnime = false; };
 
 // The main function to draw stick dolls
-export const drawStick = () => {
+export const drawStick = ({ intervalMs = currentIntervalMs, clearFirst = true } = {}) => {
   // Clear any existing interval
   clearInterval(myVarInterval);
+  currentIntervalMs = intervalMs;
   
   // Reset animation flag
   continueAnime = true;
@@ -41,13 +42,26 @@ export const drawStick = () => {
   const [c, context] = setupCanvas();
   if (!c || !context) return;
   
-  // Clear the canvas
-  context.clearRect(0, 0, c.width, c.height);
+  if (clearFirst) {
+    const { width, height } = getCanvasDimensions(c);
+    context.clearRect(0, 0, width, height);
+  }
   
   // Start the animation loop and register it
   myVarInterval = registerInterval(setInterval(() => { 
     drawRandomStick(c, context); 
-  }, 1000));
+  }, currentIntervalMs));
+};
+
+export const resumeStick = () => {
+  drawStick({ intervalMs: currentIntervalMs, clearFirst: false });
+};
+
+export const setStickSpeed = (intervalMs) => {
+  currentIntervalMs = intervalMs;
+  if (continueAnime && myVarInterval) {
+    drawStick({ intervalMs, clearFirst: false });
+  }
 };
 
 // Function to stop the animation

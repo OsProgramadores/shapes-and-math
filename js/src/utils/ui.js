@@ -41,7 +41,7 @@ export const getQuantityOfDotsSelectedByUser = () => {
 
 /**
  * Updates the header status badge to reflect active visualization state
- * @param {'idle'|'running'|'static'} status
+ * @param {'idle'|'running'|'static'|'paused'} status
  * @param {string} label
  */
 export const updateStatusBadge = (status, label) => {
@@ -58,16 +58,118 @@ export const updateStatusBadge = (status, label) => {
 /**
  * Highlights the active visualization button in the sidebar
  * @param {string|null} activeButtonId
+ * @param {boolean} isRunning - Whether an animation loop is actively running
  */
-export const setActiveNavButton = (activeButtonId) => {
+export const setActiveNavButton = (activeButtonId, isRunning = false) => {
   for (let i = 1; i <= 7; i++) {
     const id = `button${i}`;
     const btn = document.getElementById(id);
     if (!btn) continue;
     const isActive = id === activeButtonId;
     btn.classList?.toggle('is-active', isActive);
+    btn.classList?.toggle('is-running', isActive && isRunning);
     btn.setAttribute?.('aria-pressed', String(isActive));
   }
+};
+
+/**
+ * Shows or hides the canvas empty-state overlay
+ * @param {boolean} visible
+ */
+export const setEmptyStateVisible = (visible) => {
+  const overlay = document.getElementById('canvasEmptyState');
+  overlay?.classList?.toggle('is-hidden', !visible);
+};
+
+/**
+ * Updates the floating canvas HUD dimensions display
+ * @param {{ width: number, height: number, dpr?: number }} dims
+ */
+export const updateCanvasHudDimensions = ({ width, height, dpr = 1 }) => {
+  const dimsEl = document.getElementById('hudDimensions');
+  if (!dimsEl) return;
+  const dprSuffix = dpr > 1 ? ` @${dpr}x` : '';
+  dimsEl.textContent = `${Math.round(width)} × ${Math.round(height)} px${dprSuffix}`;
+};
+
+/**
+ * Updates the floating canvas HUD render mode label
+ * @param {string} modeLabel
+ */
+export const updateCanvasHudMode = (modeLabel) => {
+  const modeEl = document.getElementById('hudMode');
+  if (modeEl) {
+    modeEl.textContent = modeLabel;
+  }
+};
+
+/**
+ * Displays the parameter group relevant to the active visualization
+ * @param {'vertices'|'interval'|'lorenz'|'torus'} panelType
+ * @param {string|null} titleSuffix - Optional active visualization name
+ */
+export const showParameterPanel = (panelType, titleSuffix = null) => {
+  const panels = {
+    vertices: document.getElementById('paramVertices'),
+    interval: document.getElementById('paramInterval'),
+    lorenz: document.getElementById('paramLorenz'),
+    torus: document.getElementById('paramTorus'),
+  };
+
+  Object.entries(panels).forEach(([key, el]) => {
+    el?.classList?.toggle('is-hidden', key !== panelType);
+  });
+
+  const titleEl = document.getElementById('paramsTitle');
+  if (titleEl) {
+    titleEl.textContent = titleSuffix ? `Parameters · ${titleSuffix}` : 'Parameters';
+  }
+
+  const hintEl = document.getElementById('verticesHint');
+  if (hintEl) {
+    hintEl.textContent = titleSuffix
+      ? 'Drag to redraw with a new vertex count'
+      : 'Used by Draw Path & Connections';
+  }
+};
+
+/**
+ * Updates enabled/disabled state and Stop/Resume mode of the action buttons
+ * @param {{ hasContent: boolean, canStopResume: boolean, isPaused?: boolean }} state
+ */
+export const updateActionButtons = ({ hasContent, canStopResume, isPaused = false }) => {
+  const clearBtn = document.getElementById('button8');
+  const stopBtn = document.getElementById('button9');
+  const stopLabel = document.getElementById('stopResumeLabel');
+  const saveBtn = document.getElementById('buttonSave');
+
+  if (clearBtn) clearBtn.disabled = !hasContent;
+  if (saveBtn) saveBtn.disabled = !hasContent;
+
+  if (stopBtn) {
+    stopBtn.disabled = !canStopResume;
+    const mode = isPaused ? 'resume' : 'stop';
+    stopBtn.setAttribute?.('data-mode', mode);
+    stopBtn.setAttribute?.('aria-label', isPaused ? 'Resume Animation' : 'Stop Animation');
+  }
+  if (stopLabel) {
+    stopLabel.textContent = isPaused ? 'Resume' : 'Stop';
+  }
+};
+
+/**
+ * Wires up quick-start pills on the empty-state overlay
+ */
+export const initializeQuickStartPills = () => {
+  const pills = document.querySelectorAll?.('[data-trigger-button]');
+  if (!pills) return;
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const targetId = pill.getAttribute('data-trigger-button');
+      const targetBtn = targetId ? document.getElementById(targetId) : null;
+      targetBtn?.click();
+    });
+  });
 };
 
 /**

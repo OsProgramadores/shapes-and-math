@@ -2,13 +2,14 @@ import { setupCanvas } from '../app.js';
 import { Rectangle } from '../core/shapes/rectangle.js';
 import { registerInterval } from '../state/appState.js';
 import { getCanvasInkColor } from '../utils/theme.js';
+import { getCanvasDimensions } from '../utils/canvas.js';
 
 let continueAnime = true;
 let myVarInterval = null;
+let currentIntervalMs = 240;
 
 const drawRandonRectangle = (c, context) => {
-  const windowWidth = c.width;
-  const windowHeight = c.height;
+  const { width: windowWidth, height: windowHeight } = getCanvasDimensions(c);
 
   let x1 = Math.floor((Math.random() * windowWidth) + 1);
   let y1 = Math.floor((Math.random() * windowHeight) + 1);
@@ -22,9 +23,10 @@ const drawRandonRectangle = (c, context) => {
 }
 
 // The main function to draw boxes
-export const drawBoxes = () => {
+export const drawBoxes = ({ intervalMs = currentIntervalMs, clearFirst = true } = {}) => {
   // Clear any existing interval
   clearInterval(myVarInterval);
+  currentIntervalMs = intervalMs;
   
   // Reset animation flag
   continueAnime = true;
@@ -33,15 +35,28 @@ export const drawBoxes = () => {
   const [c, context] = setupCanvas();
   if (!c || !context) return;
   
-  // Clear the canvas
-  context.clearRect(0, 0, c.width, c.height);
+  if (clearFirst) {
+    const { width, height } = getCanvasDimensions(c);
+    context.clearRect(0, 0, width, height);
+  }
   
   // Start the animation loop and register it
   myVarInterval = registerInterval(setInterval(() => { 
     if (continueAnime) {
       drawRandonRectangle(c, context);
     }
-  }, 240));
+  }, currentIntervalMs));
+};
+
+export const resumeBoxes = () => {
+  drawBoxes({ intervalMs: currentIntervalMs, clearFirst: false });
+};
+
+export const setBoxesSpeed = (intervalMs) => {
+  currentIntervalMs = intervalMs;
+  if (continueAnime && myVarInterval) {
+    drawBoxes({ intervalMs, clearFirst: false });
+  }
 };
 
 // Function to stop the animation

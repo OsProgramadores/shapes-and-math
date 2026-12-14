@@ -3,6 +3,7 @@ import {
   setupCanvas, 
   getQuantityOfDotsSelectedByUser 
 } from '../app.js';
+import { getCanvasDimensions } from '../utils/canvas.js';
 
 const buildLine = (context, x, y, x1, y1, color) => {
   //build line from x,y to x1,y1
@@ -14,21 +15,19 @@ const buildLine = (context, x, y, x1, y1, color) => {
 }
 
 //Selects a qtyDots of dots based on the current context boundaries - returns an array of dots x,y coordinates
-const selectDots = (qtyDots, context) => {
-  let i, x, y, dot;
-  let arr = [];
+const selectDots = (qtyDots, canvas) => {
+  const { width, height } = getCanvasDimensions(canvas);
+  const arr = [];
 
   //creates an array with random x,y coordinates
-  for (i = 0; i < qtyDots; i++) {
-    let x = Math.floor((Math.random() * context.width) + 1);
-    let y = Math.floor((Math.random() * context.height) + 1);
-
-    dot = [x, y];
-    arr.push(dot);
+  for (let i = 0; i < qtyDots; i++) {
+    const x = Math.floor((Math.random() * width) + 1);
+    const y = Math.floor((Math.random() * height) + 1);
+    arr.push([x, y]);
   }
 
-  return (arr);
-}
+  return arr;
+};
 //cp
 
 const connectLines = (context, dots, color) => {
@@ -74,12 +73,11 @@ const draw = () => {
 
 // The main function to draw the connections
 export const drawConnection = () => {
-  // Clear any existing intervals
   const [canvas, context] = setupCanvas();
   if (!canvas || !context) return;
   
-  // Clear the canvas
-  context.clearRect(0, 0, canvas.width, canvas.height);
+  const { width, height } = getCanvasDimensions(canvas);
+  context.clearRect(0, 0, width, height);
   
   // Draw the connections
   draw();

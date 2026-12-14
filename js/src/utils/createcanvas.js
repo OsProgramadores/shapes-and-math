@@ -2,6 +2,19 @@ let canvasContainer = null;
 let div = null;  // Declare the div variable
 let resizeObserver = null;
 let resizeTimeout;
+let resizeListeners = new Set();
+
+/**
+ * Subscribe to canvas resize events with logical dimensions and DPR
+ * @param {Function} callback - Called with { width, height, dpr }
+ * @returns {Function} Unsubscribe function
+ */
+export function onCanvasResize(callback) {
+    if (typeof callback === 'function') {
+        resizeListeners.add(callback);
+    }
+    return () => resizeListeners.delete(callback);
+}
 
 /**
  * Loads or reloads a canvas in the specified container
@@ -43,7 +56,7 @@ export function loadCanvas(id) {
 }
 
 /**
- * Updates the canvas size based on its container
+ * Updates the canvas size based on its container with HiDPI (devicePixelRatio) support
  * @param {HTMLCanvasElement} canvas - The canvas element to resize
  */
 function updateCanvasSize(canvas) {
@@ -51,15 +64,36 @@ function updateCanvasSize(canvas) {
     
     const container = canvas.parentElement;
     const rect = container.getBoundingClientRect();
+    const logicalWidth = Math.max(1, Math.round(rect.width));
+    const logicalHeight = Math.max(1, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     
-    // Set canvas size to match container
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    
-    // Optional: Maintain aspect ratio if needed
-    // const size = Math.min(rect.width, rect.height);
-    // canvas.width = size;
-    // canvas.height = size;
+    // Set backing store size for sharp HiDPI rendering
+    canvas.width = Math.round(logicalWidth * dpr);
+    canvas.height = Math.round(logicalHeight * dpr);
+    canvas.style.width = `${logicalWidth}px`;
+    canvas.style.height = `${logicalHeight}px`;
+
+    // Store logical dimensions for drawing coordinates and HUD display
+    if (canvas.dataset) {
+        canvas.dataset.logicalWidth = String(logicalWidth);
+        canvas.dataset.logicalHeight = String(logicalHeight);
+        canvas.dataset.dpr = String(dpr);
+    }
+
+    // Scale 2D context so all drawing code operates in logical CSS pixels
+    const ctx = canvas.getContext('2d');
+    if (ctx && typeof ctx.setTransform === 'function') {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeListeners.forEach((cb) => {
+        try {
+            cb({ width: logicalWidth, height: logicalHeight, dpr });
+        } catch (err) {
+            console.error('Error in canvas resize listener:', err);
+        }
+    });
 }
 
 /**

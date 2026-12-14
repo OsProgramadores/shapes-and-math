@@ -1,9 +1,11 @@
 import { setupCanvas, get_random_color } from '../app.js';
 import { registerInterval } from '../state/appState.js';
 import { getCanvasInkColor } from '../utils/theme.js';
+import { getCanvasDimensions } from '../utils/canvas.js';
 
 let myVarInterval = 0;
 let continueAnime = true;
+let currentIntervalMs = 240;
 //draws a circle centered at x,y and with radius = radius
 const drawCircle = (context, x, y, radius, color) => {
   //defines filling color
@@ -65,9 +67,8 @@ const drawShapes = (c, context) => {
 
   context.strokeStyle = getCanvasInkColor();
 
-  //Determines Canvas dimennsion
-  const windowWidth = c.width
-  const windowHeight = c.height
+  //Determines Canvas dimensions
+  const { width: windowWidth, height: windowHeight } = getCanvasDimensions(c);
 
   //Draws circle
   //selects random center
@@ -114,21 +115,31 @@ const drawShapes = (c, context) => {
 const randomDrawing = () => {
   const [c, context] = setupCanvas();
   if (!c || !context) return;
-  myVarInterval = registerInterval(setInterval(() =>{ drawShapes(c, context) }, 240));
-}
-
-const stop = () => { continueAnime = false; };
+  myVarInterval = registerInterval(setInterval(() => { drawShapes(c, context); }, currentIntervalMs));
+};
 
 // The main function to draw random shapes
-export const drawRand = () => {
+export const drawRand = ({ intervalMs = currentIntervalMs } = {}) => {
   // Clear any existing interval
   clearInterval(myVarInterval);
+  currentIntervalMs = intervalMs;
   
   // Reset animation flag
   continueAnime = true;
   
   // Start the animation
   randomDrawing();
+};
+
+export const resumeRand = () => {
+  drawRand({ intervalMs: currentIntervalMs });
+};
+
+export const setRandSpeed = (intervalMs) => {
+  currentIntervalMs = intervalMs;
+  if (continueAnime && myVarInterval) {
+    drawRand({ intervalMs });
+  }
 };
 
 // Function to stop the animation

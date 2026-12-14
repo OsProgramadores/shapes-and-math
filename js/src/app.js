@@ -3,15 +3,20 @@
  */
 
 // Core dependencies
-import { loadCanvas } from './utils/createcanvas.js';
+import { loadCanvas, onCanvasResize } from './utils/createcanvas.js';
 import { setupButtonListeners } from './buttonHandlers.js';
 
 // State management
 import { resetState, setLastFunction } from './state/appState.js';
 
 // Utilities
-import { clearCanvas } from './utils/canvas.js';
-import { initializeSlider, initializeMobileDrawer } from './utils/ui.js';
+import { clearCanvas, getCanvasDimensions } from './utils/canvas.js';
+import {
+  initializeSlider,
+  initializeMobileDrawer,
+  initializeQuickStartPills,
+  updateCanvasHudDimensions,
+} from './utils/ui.js';
 import { initializeTheme } from './utils/theme.js';
 
 // Re-export commonly used utilities for backward compatibility
@@ -31,9 +36,14 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeTheme();
     initializeSlider();
     const drawer = initializeMobileDrawer();
+
+    // Sync canvas HUD dimensions initially and on resize
+    updateCanvasHudDimensions(getCanvasDimensions(canvas));
+    onCanvasResize(updateCanvasHudDimensions);
     
-    // Set up button listeners
+    // Set up button listeners and empty-state quick-start pills
     setupButtonListeners(clear, setLastFunction, { onAction: drawer.close });
+    initializeQuickStartPills();
     
     console.log('Application initialized successfully');
   } catch (error) {

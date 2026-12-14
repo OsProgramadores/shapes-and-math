@@ -33,10 +33,15 @@
 
     --status-running: #22c55e;
     --status-running-soft: rgba(34, 197, 94, 0.14);
+    --status-paused: #f59e0b;
+    --status-paused-soft: rgba(245, 158, 11, 0.14);
     --status-static: #38bdf8;
     --status-static-soft: rgba(56, 189, 248, 0.14);
     --status-idle: #94a3b8;
     --status-idle-soft: rgba(148, 163, 184, 0.12);
+
+    --stage-grid-dot: rgba(148, 163, 184, 0.18);
+    --hud-bg: rgba(15, 23, 42, 0.78);
 
     --danger: #f43f5e;
     --danger-hover: #fb7185;
@@ -91,10 +96,15 @@
 
     --status-running: #16a34a;
     --status-running-soft: rgba(22, 163, 74, 0.12);
+    --status-paused: #d97706;
+    --status-paused-soft: rgba(217, 119, 6, 0.12);
     --status-static: #0284c7;
     --status-static-soft: rgba(2, 132, 199, 0.12);
     --status-idle: #64748b;
     --status-idle-soft: rgba(100, 116, 139, 0.1);
+
+    --stage-grid-dot: rgba(15, 23, 42, 0.12);
+    --hud-bg: rgba(255, 255, 255, 0.86);
 
     --danger: #e11d48;
     --danger-hover: #be123c;
@@ -250,6 +260,12 @@ input {
     border-color: rgba(56, 189, 248, 0.3);
 }
 
+.status-badge[data-status="paused"] {
+    background-color: var(--status-paused-soft);
+    color: var(--status-paused);
+    border-color: rgba(245, 158, 11, 0.32);
+}
+
 @keyframes statusPulse {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.45; transform: scale(0.85); }
@@ -354,6 +370,30 @@ input {
     padding: 0.875rem;
 }
 
+.params-header {
+    margin-bottom: 0.5rem;
+}
+
+.params-header .sidebar-section-title {
+    margin-bottom: 0;
+}
+
+.param-group.is-hidden {
+    display: none;
+}
+
+.param-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.param-hint {
+    margin-top: 0.5rem;
+    font-size: 0.725rem;
+    color: var(--text-muted);
+}
+
 .slider-label {
     display: flex;
     align-items: center;
@@ -433,14 +473,18 @@ input[type="range"].slider:hover::-moz-range-thumb {
 .nav-section {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    min-height: 0;
+    gap: 0.875rem;
+}
+
+.nav-group {
+    display: flex;
+    flex-direction: column;
 }
 
 .button-group {
     display: flex;
     flex-direction: column;
-    gap: 0.375rem;
+    gap: 0.25rem;
     width: 100%;
 }
 
@@ -450,12 +494,12 @@ input[type="range"].slider:hover::-moz-range-thumb {
     align-items: center;
     justify-content: flex-start;
     gap: 0.625rem;
-    padding: 0.625rem 0.75rem;
+    padding: 0.55rem 0.75rem;
     border-radius: var(--radius-md);
     border: 1px solid transparent;
     background-color: transparent;
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     font-weight: 500;
     text-align: left;
     cursor: pointer;
@@ -463,7 +507,34 @@ input[type="range"].slider:hover::-moz-range-thumb {
         background-color var(--transition-fast),
         color var(--transition-fast),
         border-color var(--transition-fast),
-        transform var(--transition-fast);
+        transform var(--transition-fast),
+        opacity var(--transition-fast);
+}
+
+.button .btn-label {
+    flex: 1;
+}
+
+.button .nav-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--status-running);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.button.is-running .nav-live-dot {
+    opacity: 1;
+    transform: scale(1);
+    animation: statusPulse 1.6s ease-in-out infinite;
+}
+
+.button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .button .btn-icon {
@@ -474,17 +545,17 @@ input[type="range"].slider:hover::-moz-range-thumb {
     transition: color var(--transition-fast);
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
     background-color: var(--bg-surface-hover);
     color: var(--text-primary);
     border-color: var(--border-subtle);
 }
 
-.button:hover .btn-icon {
+.button:hover:not(:disabled) .btn-icon {
     color: var(--accent-hover);
 }
 
-.button:active {
+.button:active:not(:disabled) {
     transform: scale(0.99);
 }
 
@@ -514,8 +585,8 @@ input[type="range"].slider:hover::-moz-range-thumb {
 
 .action-buttons .button {
     justify-content: center;
-    padding: 0.575rem 0.75rem;
-    font-size: 0.825rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8rem;
     font-weight: 500;
 }
 
@@ -529,7 +600,7 @@ input[type="range"].slider:hover::-moz-range-thumb {
     color: var(--text-secondary);
 }
 
-.button-clear:hover {
+.button-clear:hover:not(:disabled) {
     background-color: var(--bg-surface-hover);
     border-color: var(--border-strong);
 }
@@ -544,18 +615,63 @@ input[type="range"].slider:hover::-moz-range-thumb {
     color: var(--danger);
 }
 
-.button-stop:hover {
+.button-stop .icon-play {
+    display: none;
+}
+
+.button-stop[data-mode="resume"] {
+    background-color: var(--status-running-soft);
+    border-color: rgba(34, 197, 94, 0.35);
+    color: var(--status-running);
+}
+
+.button-stop[data-mode="resume"] .btn-icon {
+    color: var(--status-running);
+}
+
+.button-stop[data-mode="resume"] .icon-stop {
+    display: none;
+}
+
+.button-stop[data-mode="resume"] .icon-play {
+    display: block;
+}
+
+.button-stop:hover:not(:disabled) {
     background-color: var(--danger);
     border-color: var(--danger);
     color: #ffffff;
 }
 
-.button-stop:hover .btn-icon {
+.button-stop[data-mode="resume"]:hover:not(:disabled) {
+    background-color: var(--status-running);
+    border-color: var(--status-running);
     color: #ffffff;
 }
 
+.button-stop:hover:not(:disabled) .btn-icon {
+    color: #ffffff;
+}
+
+.button-save {
+    grid-column: 1 / -1;
+    background-color: var(--bg-surface-elevated);
+    border-color: var(--border-default);
+    color: var(--text-primary);
+}
+
+.button-save .btn-icon {
+    color: var(--accent-hover);
+}
+
+.button-save:hover:not(:disabled) {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--text-primary);
+}
+
 /* ==========================================================================
-   Canvas Stage
+   Canvas Stage, Empty State & Floating HUD
    ========================================================================== */
 
 .main-content {
@@ -565,7 +681,23 @@ input[type="range"].slider:hover::-moz-range-thumb {
     padding: 1rem;
     display: flex;
     background-color: var(--bg-app);
+    background-image: radial-gradient(var(--stage-grid-dot) 1px, transparent 1px);
+    background-size: 20px 20px;
     overflow: hidden;
+}
+
+.canvas-stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-canvas);
+    transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
 #divCanvas {
@@ -574,19 +706,130 @@ input[type="range"].slider:hover::-moz-range-thumb {
     height: 100%;
     min-width: 0;
     min-height: 0;
-    background-color: var(--bg-canvas);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-canvas);
-    overflow: hidden;
     position: relative;
-    transition: background-color var(--transition-base), border-color var(--transition-base);
+    overflow: hidden;
 }
 
 #main-canvas {
     display: block;
     width: 100%;
     height: 100%;
+}
+
+/* Empty-State Overlay */
+.canvas-empty-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    pointer-events: auto;
+    transition: opacity var(--transition-base), visibility var(--transition-base);
+    z-index: 5;
+}
+
+.canvas-empty-state.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.empty-state-card {
+    max-width: 400px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.empty-state-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-hover);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.25rem;
+}
+
+.empty-state-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.empty-state-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.empty-state-desc code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background-color: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-hover);
+}
+
+.quick-start-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.quick-pill {
+    padding: 0.425rem 0.85rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface-elevated);
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.quick-pill:hover {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-border);
+    transform: translateY(-1px);
+}
+
+/* Floating Canvas HUD Pill */
+.canvas-hud {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-full);
+    background-color: var(--hud-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.725rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+    pointer-events: none;
+    z-index: 6;
+}
+
+.hud-sep {
+    opacity: 0.5;
 }
 
 /* ==========================================================================
@@ -651,8 +894,14 @@ input[type="range"].slider:hover::-moz-range-thumb {
         padding: 0.625rem;
     }
 
-    #divCanvas {
+    .canvas-stage {
         border-radius: var(--radius-md);
+    }
+
+    .canvas-hud {
+        right: 0.5rem;
+        bottom: 0.5rem;
+        font-size: 0.68rem;
     }
 }
 
