@@ -1,10 +1,6 @@
-import { 
-  setupCanvas, 
-  get_random_color
-} from '../app.js';
+import { setupCanvas, getCanvasDimensions } from '../utils/canvas.js';
 import { Stick } from '../core/shapes/stick.js';
 import { registerInterval } from '../state/appState.js';
-import { getCanvasDimensions } from '../utils/canvas.js';
 
 let myVarInterval = 0;
 let continueAnime = true;

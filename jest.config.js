@@ -7,6 +7,7 @@ export default {
   modulePaths: ['<rootDir>/js/src'],
   testMatch: [
     '**/tests/unit/**/*.test.js',
+    '**/tests/integration/**/*.test.js',
   ],
   transform: {},
   moduleFileExtensions: ['js', 'json', 'jsx', 'node', 'mjs'],
@@ -24,9 +25,7 @@ export default {
   testEnvironmentOptions: {
     url: 'http://localhost',
   },
-  // Reset mocks between tests
-  resetMocks: true,
-  // Clear mock calls between tests
+  // Clear mock call history between tests while keeping setup implementations intact
   clearMocks: true,
   // Reset modules between tests to avoid state leakage
   resetModules: true,

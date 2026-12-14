@@ -6,9 +6,9 @@ const mockGetRandomColor = jest.fn();
 const mockRegisterInterval = jest.fn((interval) => interval);
 
 // Mock modules before importing the module under test
-jest.unstable_mockModule('@/app.js', () => ({
+jest.unstable_mockModule('@/utils/canvas.js', () => ({
   setupCanvas: mockSetupCanvas,
-  get_random_color: mockGetRandomColor,
+  getCanvasDimensions: (c) => ({ width: c?.width || 0, height: c?.height || 0, dpr: 1 }),
 }));
 
 jest.unstable_mockModule('@/core/shapes/stick.js', () => ({

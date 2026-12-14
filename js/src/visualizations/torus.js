@@ -1,8 +1,7 @@
-import { setupCanvas } from '../app.js';
+import { setupCanvas, getCanvasDimensions } from '../utils/canvas.js';
 import { Point } from '../core/shapes/point.js';
 import { registerAnimationFrame } from '../state/appState.js';
 import { getCanvasPalette } from '../utils/theme.js';
-import { getCanvasDimensions } from '../utils/canvas.js';
 
 let continuaAnime = true;
 let toroide = null;

@@ -1,109 +1,97 @@
-// Jest setup for testing with DOM and Canvas
+/**
+ * Clean Jest + JSDOM setup:
+ * Preserves real JSDOM document/window/events while providing standard shims
+ * for Canvas 2D rendering and ResizeObserver that JSDOM does not implement.
+ */
 import { jest } from '@jest/globals';
 
-// Mock the buttonHandlers module to prevent circular dependencies
-jest.unstable_mockModule('@/buttonHandlers.js', () => ({
-  setupButtonListeners: jest.fn()
-}));
-
-// Mock the app.js module
-jest.unstable_mockModule('@/app.js', () => ({
-  setupCanvas: jest.fn().mockReturnValue([
-    { width: 800, height: 600, getContext: () => ({
-      clearRect: jest.fn(),
-      beginPath: jest.fn(),
-      moveTo: jest.fn(),
-      lineTo: jest.fn(),
-      stroke: jest.fn(),
-      fill: jest.fn(),
-      fillStyle: '',
-      strokeStyle: ''
-    })},
-    { clearRect: jest.fn() }
-  ]),
-  get_random_color: jest.fn().mockReturnValue('#ffffff'),
-  getQuantityOfDotsSelectedByUser: jest.fn().mockReturnValue(10)
-}));
-
-// Mock the appState module
-jest.unstable_mockModule('@/state/appState.js', () => ({
-  setLastFunction: jest.fn(),
-  registerInterval: jest.fn((fn) => setInterval(fn, 100)),
-  registerAnimationFrame: jest.fn((fn) => requestAnimationFrame(fn)),
-  clearAllIntervals: jest.fn(() => {
-    const maxIntervalId = setInterval(() => {}, 10000);
-    for (let i = 0; i < maxIntervalId; i++) {
-      clearInterval(i);
-    }
-  }),
-  getLastFunction: jest.fn(),
-  resetState: jest.fn()
-}));
-
-// Mock basic DOM elements
-global.document = {
-  getElementById: jest.fn().mockImplementation((id) => ({
-    id,
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-    value: '',
-    checked: false
-  })),
-  createElement: jest.fn().mockImplementation((tagName) => ({
-    tagName: tagName.toUpperCase(),
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-    appendChild: jest.fn(),
-    setAttribute: jest.fn(),
-    style: {},
-    getContext: () => ({
-      clearRect: jest.fn(),
-      beginPath: jest.fn(),
-      moveTo: jest.fn(),
-      lineTo: jest.fn(),
-      stroke: jest.fn(),
-      fill: jest.fn(),
-      arc: jest.fn()
-    })
-  })),
-  addEventListener: jest.fn(),
-  removeEventListener: jest.fn(),
-  body: {
-    innerHTML: '',
-    appendChild: jest.fn(),
-    style: {}
-  },
-  documentElement: {
-    style: {}
-  }
-};
-
-global.window = {
-  requestAnimationFrame: jest.fn(cb => {
-    setTimeout(cb, 16);
-    return 1;
-  }),
-  cancelAnimationFrame: jest.fn(),
-  innerWidth: 800,
-  innerHeight: 600,
-};
-
-// Mock Canvas API
-const mockContext = {
+/**
+ * Creates a fresh, complete CanvasRenderingContext2D mock
+ */
+export const createMockCanvasContext = () => ({
   clearRect: jest.fn(),
+  fillRect: jest.fn(),
+  strokeRect: jest.fn(),
+  drawImage: jest.fn(),
   beginPath: jest.fn(),
+  closePath: jest.fn(),
   moveTo: jest.fn(),
   lineTo: jest.fn(),
   arc: jest.fn(),
+  quadraticCurveTo: jest.fn(),
+  bezierCurveTo: jest.fn(),
+  setLineDash: jest.fn(),
+  createLinearGradient: jest.fn(() => ({
+    addColorStop: jest.fn(),
+  })),
+  createRadialGradient: jest.fn(() => ({
+    addColorStop: jest.fn(),
+  })),
   fill: jest.fn(),
   stroke: jest.fn(),
+  fillText: jest.fn(),
+  translate: jest.fn(),
+  rotate: jest.fn(),
+  scale: jest.fn(),
+  setTransform: jest.fn(),
   save: jest.fn(),
   restore: jest.fn(),
-  fillStyle: '',
-  strokeStyle: '',
-};
+  fillStyle: '#000000',
+  strokeStyle: '#000000',
+  lineWidth: 1,
+  lineCap: 'butt',
+  lineJoin: 'miter',
+  shadowColor: '',
+  shadowBlur: 0,
+  font: '10px sans-serif',
+  textAlign: 'start',
+  globalAlpha: 1,
+});
 
-global.HTMLCanvasElement.prototype.getContext = jest.fn(() => mockContext);
+// Provide a lightweight ResizeObserver shim for JSDOM
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class ResizeObserver {
+    constructor(callback) {
+      this.callback = callback;
+      this.observed = new Set();
+    }
+    observe(target) {
+      this.observed.add(target);
+    }
+    unobserve(target) {
+      this.observed.delete(target);
+    }
+    disconnect() {
+      this.observed.clear();
+    }
+  };
+}
 
-// Make available globally
-global.mockContext = mockContext;
+// Expose helper globally for tests that inspect canvas calls
+globalThis.createMockCanvasContext = createMockCanvasContext;
+
+beforeEach(() => {
+  const ctx = createMockCanvasContext();
+  globalThis.mockContext = ctx;
+
+  if (typeof HTMLCanvasElement !== 'undefined') {
+    HTMLCanvasElement.prototype.getContext = jest.fn(() => ctx);
+    HTMLCanvasElement.prototype.toDataURL = jest.fn(() => 'data:image/png;base64,MOCK');
+  }
+
+  if (typeof window !== 'undefined') {
+    window.requestAnimationFrame = jest.fn((cb) => setTimeout(() => cb(Date.now()), 16));
+    window.cancelAnimationFrame = jest.fn((id) => clearTimeout(id));
+    globalThis.requestAnimationFrame = window.requestAnimationFrame;
+    globalThis.cancelAnimationFrame = window.cancelAnimationFrame;
+  }
+});
+
+afterEach(() => {
+  if (typeof document !== 'undefined' && document.body) {
+    document.body.innerHTML = '';
+  }
+  if (typeof localStorage !== 'undefined' && typeof localStorage.clear === 'function') {
+    localStorage.clear();
+  }
+});

@@ -1,7 +1,6 @@
-import { setupCanvas } from '../app.js';
+import { setupCanvas, getCanvasDimensions } from '../utils/canvas.js';
 import { registerInterval } from '../state/appState.js';
 import { getCanvasPalette } from '../utils/theme.js';
-import { getCanvasDimensions } from '../utils/canvas.js';
 
 // Store animation state in an object to ensure proper scoping
 const lorenzState = {

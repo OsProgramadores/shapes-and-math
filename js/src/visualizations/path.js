@@ -1,9 +1,6 @@
-import { 
-  setupCanvas, 
-  get_random_color,
-  getQuantityOfDotsSelectedByUser 
-} from '../app.js';
-import { getCanvasDimensions } from '../utils/canvas.js';
+import { setupCanvas, getCanvasDimensions } from '../utils/canvas.js';
+import { get_random_color } from '../utils/color.js';
+import { getQuantityOfDotsSelectedByUser } from '../utils/ui.js';
 
 const buildLine = (context, x, y, x1, y1, color) => {
   //build line from x,y to x1,y1

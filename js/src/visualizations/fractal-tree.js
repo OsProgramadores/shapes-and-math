@@ -1,6 +1,5 @@
-import { setupCanvas } from '../app.js';
+import { setupCanvas, getCanvasDimensions } from '../utils/canvas.js';
 import { registerAnimationFrame } from '../state/appState.js';
-import { getCanvasDimensions } from '../utils/canvas.js';
 import { getTheme } from '../utils/theme.js';
 
 const BRANCH_RATIO = 0.72;

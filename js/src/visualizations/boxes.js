@@ -1,8 +1,7 @@
-import { setupCanvas } from '../app.js';
+import { setupCanvas, getCanvasDimensions } from '../utils/canvas.js';
 import { Rectangle } from '../core/shapes/rectangle.js';
 import { registerInterval } from '../state/appState.js';
 import { getCanvasInkColor } from '../utils/theme.js';
-import { getCanvasDimensions } from '../utils/canvas.js';
 
 let continueAnime = true;
 let myVarInterval = null;
