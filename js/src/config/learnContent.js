@@ -383,6 +383,45 @@ ctx.shadowBlur = 8;
 ctx.stroke();`,
     sourcePath: 'js/src/visualizations/spirograph.js',
   },
+
+  drawFourier: {
+    title: 'Fourier Series Epicycles',
+    category: 'Math, Fractals & 3D',
+    summary:
+      'Demonstrates Joseph Fourier’s theorem visually: chaining rotating circles (harmonics) tip-to-tail approximates Square, Sawtooth, and Triangle waves as a live scrolling signal.',
+    concepts: [
+      'Each harmonic k rotates at frequency n·θ with amplitude determined by its Fourier coefficient (e.g., 4 / (nπ) for a Square wave).',
+      'ctx.createLinearGradient() shades the scrolling waveform from bright leading edge to fading tail.',
+      'Prepending each new y-offset into a bounded history array creates a smooth oscilloscope-style time plot.',
+    ],
+    apis: [
+      { name: 'ctx.createLinearGradient()', url: `${MDN_CTX}createLinearGradient` },
+      { name: 'ctx.arc()', url: `${MDN_CTX}arc` },
+      { name: 'ctx.lineTo()', url: `${MDN_CTX}lineTo` },
+      { name: 'ctx.setLineDash()', url: `${MDN_CTX}setLineDash` },
+      { name: 'requestAnimationFrame()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame' },
+    ],
+    snippet: `// Chain N rotating epicycles (Square wave: odd harmonics)
+let x = originX, y = originY;
+for (let k = 0; k < harmonics; k++) {
+  const n = 2 * k + 1;
+  const r = baseRadius * (4 / (n * Math.PI));
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2 * Math.PI);
+  ctx.stroke();
+
+  x += r * Math.cos(n * time);
+  y += r * Math.sin(n * time);
+}
+
+// Gradient-stroked scrolling waveform
+const grad = ctx.createLinearGradient(waveStartX, 0, waveEndX, 0);
+grad.addColorStop(0, '#34d399');
+grad.addColorStop(1, 'rgba(129, 140, 248, 0.25)');
+ctx.strokeStyle = grad;
+ctx.stroke();`,
+    sourcePath: 'js/src/visualizations/fourier.js',
+  },
 };
 
 /**

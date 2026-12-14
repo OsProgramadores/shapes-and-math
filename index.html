@@ -233,6 +233,16 @@
                             <span class="btn-label">Spirograph</span>
                             <span class="nav-live-dot" aria-hidden="true"></span>
                         </button>
+
+                        <button type="button" id="button13" class="button" aria-label="Fourier Epicycles" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="7" cy="12" r="4.5"></circle>
+                                <line x1="7" y1="12" x2="10.2" y2="9"></line>
+                                <path d="M12 12c1.5-5 3-5 4.5 0s3 5 4.5 0"></path>
+                            </svg>
+                            <span class="btn-label">Fourier Epicycles</span>
+                            <span class="nav-live-dot" aria-hidden="true"></span>
+                        </button>
                     </div>
                 </div>
             </nav>
@@ -410,6 +420,40 @@
                             </div>
                         </div>
                         <button type="button" id="spiroRandomBtn" class="param-action-btn">Randomize Pattern</button>
+                    </div>
+                </div>
+
+                <!-- Fourier Series Epicycles controls -->
+                <div class="param-group is-hidden" id="paramFourier">
+                    <div class="param-stack">
+                        <div>
+                            <div class="slider-label">
+                                <span>Waveform</span>
+                            </div>
+                            <div class="segmented-control segmented-control--three" role="group" aria-label="Fourier waveform">
+                                <button type="button" id="fourierSquareBtn" class="segmented-btn is-selected" aria-pressed="true">Square</button>
+                                <button type="button" id="fourierSawBtn" class="segmented-btn" aria-pressed="false">Sawtooth</button>
+                                <button type="button" id="fourierTriBtn" class="segmented-btn" aria-pressed="false">Triangle</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="slider-label">
+                                <label for="fourierHarmonicsRange">Harmonics (N)</label>
+                                <span class="slider-value" id="fourierHarmonicsValue">5</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="1" max="20" step="1" value="5" class="slider" id="fourierHarmonicsRange" aria-label="Number of Fourier harmonics">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="slider-label">
+                                <label for="fourierSpeedRange">Speed</label>
+                                <span class="slider-value" id="fourierSpeedValue">1.0x</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="0.2" max="2.5" step="0.1" value="1.0" class="slider" id="fourierSpeedRange" aria-label="Fourier epicycle rotation speed">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>

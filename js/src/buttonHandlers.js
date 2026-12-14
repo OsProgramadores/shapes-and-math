@@ -32,6 +32,14 @@ import {
   setSpirographSpeed,
   randomizeSpirograph,
 } from './visualizations/spirograph.js';
+import {
+  drawFourier,
+  stopFourier,
+  resumeFourier,
+  setFourierWaveform,
+  setFourierHarmonics,
+  setFourierSpeed,
+} from './visualizations/fourier.js';
 
 // Import state management and UI helpers
 import { setLastFunction, clearAllIntervals } from './state/appState.js';
@@ -155,6 +163,16 @@ const ANIMATION_FUNCTIONS = {
     renderMode: 'requestAnimationFrame',
     paramPanel: 'spirograph',
   },
+  drawFourier: {
+    buttonId: 'button13',
+    start: drawFourier,
+    stop: stopFourier,
+    resume: resumeFourier,
+    label: 'Fourier Epicycles',
+    mode: 'running',
+    renderMode: 'requestAnimationFrame',
+    paramPanel: 'fourier',
+  },
 };
 
 const BUTTON_MAP = {
@@ -168,6 +186,7 @@ const BUTTON_MAP = {
   button10: 'drawFractalTree',
   button11: 'drawBezierCurve',
   button12: 'drawSpirograph',
+  button13: 'drawFourier',
 };
 
 let activeFuncName = null;
@@ -374,6 +393,42 @@ const setupParameterControls = () => {
     updateCanvasHudMode('requestAnimationFrame');
     updateActionButtons({ hasContent: true, canStopResume: true, isPaused: false });
   });
+
+  // Fourier Series Epicycles controls
+  const fourierWaveBtns = {
+    square: document.getElementById('fourierSquareBtn'),
+    sawtooth: document.getElementById('fourierSawBtn'),
+    triangle: document.getElementById('fourierTriBtn'),
+  };
+
+  const selectFourierWave = (type) => {
+    Object.entries(fourierWaveBtns).forEach(([key, btn]) => {
+      const selected = key === type;
+      btn?.classList?.toggle('is-selected', selected);
+      btn?.setAttribute?.('aria-pressed', String(selected));
+    });
+    setFourierWaveform(type);
+  };
+
+  Object.entries(fourierWaveBtns).forEach(([type, btn]) => {
+    btn?.addEventListener('click', () => selectFourierWave(type));
+  });
+
+  const fourierHarmonicsSlider = document.getElementById('fourierHarmonicsRange');
+  const fourierHarmonicsOutput = document.getElementById('fourierHarmonicsValue');
+  fourierHarmonicsSlider?.addEventListener('input', () => {
+    const harmonics = Number.parseInt(fourierHarmonicsSlider.value, 10);
+    if (fourierHarmonicsOutput) fourierHarmonicsOutput.textContent = String(harmonics);
+    setFourierHarmonics(harmonics);
+  });
+
+  const fourierSpeedSlider = document.getElementById('fourierSpeedRange');
+  const fourierSpeedOutput = document.getElementById('fourierSpeedValue');
+  fourierSpeedSlider?.addEventListener('input', () => {
+    const speed = Number.parseFloat(fourierSpeedSlider.value);
+    if (fourierSpeedOutput) fourierSpeedOutput.textContent = `${speed.toFixed(1)}x`;
+    setFourierSpeed(speed);
+  });
 };
 
 /**
@@ -468,6 +523,17 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
         const penOffset = offsetSlider ? Number.parseInt(offsetSlider.value, 10) : 85;
         const speed = speedSlider ? Number.parseInt(speedSlider.value, 10) : 4;
         config.start({ outerR, innerR, penOffset, speed });
+      } else if (config.paramPanel === 'fourier') {
+        const sawBtn = document.getElementById('fourierSawBtn');
+        const triBtn = document.getElementById('fourierTriBtn');
+        const harmonicsSlider = document.getElementById('fourierHarmonicsRange');
+        const speedSlider = document.getElementById('fourierSpeedRange');
+        let type = 'square';
+        if (sawBtn?.classList?.contains('is-selected')) type = 'sawtooth';
+        else if (triBtn?.classList?.contains('is-selected')) type = 'triangle';
+        const harmonics = harmonicsSlider ? Number.parseInt(harmonicsSlider.value, 10) : 5;
+        const speed = speedSlider ? Number.parseFloat(speedSlider.value) : 1.0;
+        config.start({ type, harmonics, speed });
       } else {
         config.start();
       }

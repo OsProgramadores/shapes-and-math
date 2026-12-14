@@ -12,6 +12,7 @@ export default {
   moduleFileExtensions: ['js', 'json', 'jsx', 'node', 'mjs'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   collectCoverage: false,
+  coverageProvider: 'v8',
   collectCoverageFrom: [
     'js/src/**/*.js',
     '!**/node_modules/**',

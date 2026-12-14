@@ -479,6 +479,10 @@ input {
     border: 1px solid var(--border-subtle);
 }
 
+.segmented-control--three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
 .segmented-btn {
     padding: 0.35rem 0.45rem;
     border-radius: 5px;

@@ -21,6 +21,7 @@ Email: [mpinheir@gmail.com](mailto:mpinheir@gmail.com "Email")
 - **Fractal Tree**: Recursive Canvas transform tree (`translate`/`rotate`/`save`/`restore`) with live depth, branch angle, and wind sway controls
 - **Interactive Bézier Curves**: Draggable Cubic and Quadratic Bézier curve playground with De Casteljau tangent construction (`bezierCurveTo`, `quadraticCurveTo`, `setLineDash`, Pointer Events)
 - **Spirograph (Hypotrochoid)**: Glowing parametric geometric curves with live radius/offset/speed sliders, pattern randomizer, and GCD-computed closed periods (`lineWidth`, `lineCap`, `shadowBlur`, `requestAnimationFrame`)
+- **Fourier Series Epicycles**: Chained rotating circles synthesizing Square, Sawtooth, and Triangle waves live with gradient-stroked waveforms (`createLinearGradient`, `arc`, `setLineDash`, `requestAnimationFrame`)
 
 ### Controls & Studio Features
 - **Dark / Light Theme**: Studio dark theme by default with a light theme toggle (saved in `localStorage`)
