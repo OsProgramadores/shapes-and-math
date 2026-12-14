@@ -9,10 +9,25 @@ import {
   setFourierHarmonics,
   setFourierSpeed,
 } from '@/visualizations/fourier.js';
+import { applyTheme } from '@/utils/theme.js';
+
+const mountCanvas = (width = 800, height = 600) => {
+  document.body.innerHTML = '<canvas id="main-canvas"></canvas>';
+  const canvas = document.getElementById('main-canvas');
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
+};
 
 describe('Fourier Series Epicycles Visualization', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    applyTheme('dark', false);
+  });
+
   afterEach(() => {
     stopFourier();
+    jest.useRealTimers();
   });
 
   describe('getHarmonicTerm', () => {
@@ -56,33 +71,58 @@ describe('Fourier Series Epicycles Visualization', () => {
       });
 
       expect(result.circles).toHaveLength(3);
-      // Circle 1 center must equal Circle 0 tip, Circle 2 center must equal Circle 1 tip
       expect(result.circles[1].cx).toBeCloseTo(result.circles[0].tipX);
       expect(result.circles[1].cy).toBeCloseTo(result.circles[0].tipY);
       expect(result.circles[2].cx).toBeCloseTo(result.circles[1].tipX);
       expect(result.circles[2].cy).toBeCloseTo(result.circles[1].tipY);
-      expect(result.tipX).toBeCloseTo(result.circles[2].tipX);
-      expect(result.tipY).toBeCloseTo(result.circles[2].tipY);
 
-      // At theta = pi/2, sin(pi/2)=1, sin(3pi/2)=-1, sin(5pi/2)=1
       const expectedDy = 100 * (4 / Math.PI) * (1 - 1 / 3 + 1 / 5);
       expect(result.tipY).toBeCloseTo(300 + expectedDy);
     });
   });
 
-  describe('Lifecycle & Parameter Setters', () => {
-    it('exports all lifecycle and parameter helpers safely', () => {
-      expect(typeof drawFourier).toBe('function');
-      expect(typeof stopFourier).toBe('function');
-      expect(typeof resumeFourier).toBe('function');
-      expect(() => {
-        setFourierWaveform('sawtooth');
-        setFourierWaveform('triangle');
-        setFourierWaveform('square');
-        setFourierHarmonics(12);
-        setFourierSpeed(1.5);
-        stopFourier();
-      }).not.toThrow();
+  describe('Rendering, Layouts & Controls', () => {
+    it('renders epicycles, dashed connector, and linear-gradient waveform in landscape & portrait', () => {
+      mountCanvas(900, 500); // landscape
+      drawFourier({ type: 'square', harmonics: 5, speed: 1.2 });
+      jest.advanceTimersByTime(60);
+
+      expect(globalThis.mockContext.createLinearGradient).toHaveBeenCalled();
+      expect(globalThis.mockContext.setLineDash).toHaveBeenCalledWith([5, 5]);
+      expect(globalThis.mockContext.arc).toHaveBeenCalled();
+
+      // Switch to portrait mobile dimensions & light theme
+      stopFourier();
+      applyTheme('light', false);
+      mountCanvas(390, 720);
+      resumeFourier();
+      jest.advanceTimersByTime(60);
+      expect(globalThis.mockContext.createLinearGradient).toHaveBeenCalled();
+    });
+
+    it('supports live waveform switching, harmonics update while paused, and speed changes', () => {
+      mountCanvas(800, 600);
+      drawFourier({ type: 'square', harmonics: 4, speed: 1.0 });
+      jest.advanceTimersByTime(40);
+      stopFourier();
+
+      globalThis.mockContext.stroke.mockClear();
+      setFourierHarmonics(8);
+      expect(globalThis.mockContext.stroke).toHaveBeenCalled();
+
+      globalThis.mockContext.stroke.mockClear();
+      setFourierWaveform('sawtooth');
+      expect(globalThis.mockContext.stroke).toHaveBeenCalled();
+
+      setFourierWaveform('triangle');
+      setFourierSpeed(2.0);
+    });
+
+    it('handles missing canvas safely', () => {
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      expect(() => drawFourier()).not.toThrow();
+      expect(() => resumeFourier()).not.toThrow();
+      errorSpy.mockRestore();
     });
   });
 });

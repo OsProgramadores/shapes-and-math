@@ -1,134 +1,71 @@
 import { jest } from '@jest/globals';
+import {
+  drawStick,
+  stopStick,
+  resumeStick,
+  setStickSpeed,
+} from '@/visualizations/random-stick-doll.js';
+import { applyTheme } from '@/utils/theme.js';
 
-// Mock modules with ESM-safe API
-const mockSetupCanvas = jest.fn();
-const mockGetRandomColor = jest.fn();
-const mockRegisterInterval = jest.fn((interval) => interval);
+const mountCanvas = (width = 800, height = 600) => {
+  document.body.innerHTML = '<canvas id="main-canvas"></canvas>';
+  const canvas = document.getElementById('main-canvas');
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
+};
 
-// Mock modules before importing the module under test
-jest.unstable_mockModule('@/utils/canvas.js', () => ({
-  setupCanvas: mockSetupCanvas,
-  getCanvasDimensions: (c) => ({ width: c?.width || 0, height: c?.height || 0, dpr: 1 }),
-}));
-
-jest.unstable_mockModule('@/core/shapes/stick.js', () => ({
-  Stick: jest.fn().mockImplementation(() => ({
-    draw: jest.fn(),
-  })),
-}));
-
-jest.unstable_mockModule('@/state/appState.js', () => ({
-  registerInterval: mockRegisterInterval,
-}));
-
-// Import the module and assign functions
-let drawStick, stopStick;
-
-// Import the module and assign the functions
-describe('random-stick-doll', () => {
-  const originalSetInterval = global.setInterval;
-  const originalClearInterval = global.clearInterval;
-  let clearRectMock, contextMock, canvasMock, intervalId;
-
-  beforeAll(async () => {
-    // Import the module and assign the functions
-    const module = await import('@/visualizations/random-stick-doll.js');
-    drawStick = module.drawStick;
-    stopStick = module.stopStick;
-    
-    // Set up fake timers
-    jest.useFakeTimers();
-  });
-
+describe('Stick Figures Visualization (random-stick-doll)', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
-    
-    // Mock canvas and context
-    clearRectMock = jest.fn();
-    contextMock = {
-      clearRect: clearRectMock,
-      beginPath: jest.fn(),
-      moveTo: jest.fn(),
-      lineTo: jest.fn(),
-      stroke: jest.fn(),
-      fill: jest.fn()
-    };
-    
-    canvasMock = {
-      width: 800,
-      height: 600,
-      getContext: jest.fn().mockReturnValue(contextMock)
-    };
-    
-    // Mock setupCanvas to return our mock canvas and context
-    mockSetupCanvas.mockReturnValue([canvasMock, contextMock]);
-    
-    // Mock setInterval/clearInterval
-    intervalId = 1234;
-    global.setInterval = jest.fn().mockReturnValue(intervalId);
-    global.clearInterval = jest.fn();
-    
-    // Reset the module cache and re-import with mocks
-    jest.resetModules();
+    jest.useFakeTimers();
+    applyTheme('dark', false);
   });
 
-  afterAll(() => {
-    document.body.innerHTML = ''; // cleanup
-    global.setInterval = originalSetInterval;
-    global.clearInterval = originalClearInterval;
+  afterEach(() => {
+    stopStick();
     jest.useRealTimers();
   });
 
-  describe('drawStick', () => {
-    it('clears previous interval and resets animation', () => {
-      drawStick();
+  it('clears the canvas and draws stick figures on each interval tick', () => {
+    mountCanvas(800, 600);
 
-      expect(mockSetupCanvas).toHaveBeenCalled();
-      expect(contextMock.clearRect).toHaveBeenCalledWith(0, 0, canvasMock.width, canvasMock.height);
-      expect(global.setInterval).toHaveBeenCalled();
-      expect(mockRegisterInterval).toHaveBeenCalledWith(intervalId);
-    });
+    drawStick({ intervalMs: 500 });
+    expect(globalThis.mockContext.clearRect).toHaveBeenCalledWith(0, 0, 800, 600);
 
-    it('does nothing if setupCanvas returns falsy values', () => {
-      mockSetupCanvas.mockReturnValueOnce([null, null]);
-
-      drawStick();
-
-      expect(contextMock.clearRect).not.toHaveBeenCalled();
-      expect(global.setInterval).not.toHaveBeenCalled();
-    });
+    jest.advanceTimersByTime(1000);
+    // 2 ticks * (1 head arc/fill + 5 limb strokes)
+    expect(globalThis.mockContext.arc).toHaveBeenCalledTimes(2);
+    expect(globalThis.mockContext.fill).toHaveBeenCalledTimes(2);
+    expect(globalThis.mockContext.stroke).toHaveBeenCalledTimes(10);
   });
 
-  describe('stopStick', () => {
-    it('clears interval and disables animation', () => {
-      // Mock the registerInterval to return a specific interval ID
-      const testIntervalId = 1234;
-      mockRegisterInterval.mockReturnValueOnce(testIntervalId);
-      
-      // First set up the animation
-      drawStick();
-      
-      // Verify registerInterval was called
-      expect(mockRegisterInterval).toHaveBeenCalled();
-      
-      // Clear mocks to track clearInterval calls
-      jest.clearAllMocks();
-      
-      // Now stop the animation
-      stopStick();
-      
-      // Verify clearInterval was called with the test interval ID
-      expect(global.clearInterval).toHaveBeenCalledWith(testIntervalId);
-    });
+  it('stops cleanly, resumes without clearing, and adjusts speed live', () => {
+    mountCanvas(800, 600);
 
-    it('does not throw if called multiple times', () => {
-        expect(() => {
-          stopStick();
-          stopStick();
-        }).not.toThrow();
-      
-        // No interval was active, so clearInterval should not be called
-        expect(global.clearInterval).not.toHaveBeenCalled();
-      });      
+    drawStick({ intervalMs: 500 });
+    jest.advanceTimersByTime(500);
+    expect(globalThis.mockContext.arc).toHaveBeenCalledTimes(1);
+
+    stopStick();
+    jest.advanceTimersByTime(2000);
+    expect(globalThis.mockContext.arc).toHaveBeenCalledTimes(1);
+
+    globalThis.mockContext.clearRect.mockClear();
+    resumeStick();
+    expect(globalThis.mockContext.clearRect).not.toHaveBeenCalled();
+
+    setStickSpeed(100);
+    jest.advanceTimersByTime(300);
+    expect(globalThis.mockContext.arc).toHaveBeenCalledTimes(4);
+  });
+
+  it('handles missing canvas and repeated stopStick calls safely', () => {
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    expect(() => drawStick()).not.toThrow();
+    expect(() => {
+      stopStick();
+      stopStick();
+    }).not.toThrow();
+    errorSpy.mockRestore();
   });
 });

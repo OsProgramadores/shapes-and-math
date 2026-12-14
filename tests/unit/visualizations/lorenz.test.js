@@ -1,65 +1,77 @@
-// Simple test file for lorenz.js
 import { jest } from '@jest/globals';
+import {
+  drawLorenz,
+  stopLorenz,
+  resumeLorenz,
+  setLorenzSpeed,
+} from '@/visualizations/lorenz.js';
+import { applyTheme } from '@/utils/theme.js';
 
-// Mock the required modules
-const mockContext = {
-  clearRect: jest.fn(),
-  beginPath: jest.fn(),
-  moveTo: jest.fn(),
-  lineTo: jest.fn(),
-  stroke: jest.fn(),
-  strokeStyle: ''
+const mountCanvas = (width = 800, height = 600) => {
+  document.body.innerHTML = '<canvas id="main-canvas"></canvas>';
+  const canvas = document.getElementById('main-canvas');
+  canvas.width = width;
+  canvas.height = height;
+  return canvas;
 };
 
-const mockCanvas = { width: 800, height: 600, getContext: () => mockContext };
-
-// Mock document.getElementById
-global.document = {
-  getElementById: jest.fn(() => mockCanvas)
-};
-
-// Mock requestAnimationFrame
-global.requestAnimationFrame = jest.fn(cb => setTimeout(cb, 0));
-
-// Import the module under test
-import { drawLorenz, stopLorenz } from '@/visualizations/lorenz.js';
-
-// Create a simple test for the non-exported function
-// This is a simple test to verify the function exists and returns expected structure
-describe('Lorenz Attractor - Basic Tests', () => {
-  it('should have the expected exports', () => {
-    expect(typeof drawLorenz).toBe('function');
-    expect(typeof stopLorenz).toBe('function');
+describe('Lorenz Attractor Visualization', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    applyTheme('dark', false);
   });
 
-  it('should not throw when calling stopLorenz without starting', () => {
+  afterEach(() => {
+    stopLorenz();
+    jest.useRealTimers();
+  });
+
+  it('plots Lorenz trajectory progressively on each tick using theme palette', () => {
+    mountCanvas(800, 600);
+
+    drawLorenz({ speed: 25 });
+    jest.advanceTimersByTime(180); // 3 ticks at 60ms
+
+    expect(globalThis.mockContext.clearRect).toHaveBeenCalledWith(0, 0, 800, 600);
+    expect(globalThis.mockContext.moveTo).toHaveBeenCalledWith(400, 300);
+    expect(globalThis.mockContext.lineTo).toHaveBeenCalled();
+    expect(globalThis.mockContext.strokeStyle).toBe('#c084fc');
+    expect(globalThis.mockContext.stroke).toHaveBeenCalledTimes(3);
+  });
+
+  it('stops cleanly, resumes from current progress, and auto-stops once max points are reached', () => {
+    mountCanvas(800, 600);
+
+    drawLorenz({ speed: 20 });
+    jest.advanceTimersByTime(60);
+    expect(globalThis.mockContext.stroke).toHaveBeenCalledTimes(1);
+
+    stopLorenz();
+    jest.advanceTimersByTime(300);
+    expect(globalThis.mockContext.stroke).toHaveBeenCalledTimes(1);
+
+    // Speed up and resume until completion (max = 10000)
+    setLorenzSpeed(5000);
+    resumeLorenz();
+    jest.advanceTimersByTime(300);
+    const strokesAtCompletion = globalThis.mockContext.stroke.mock.calls.length;
+    expect(strokesAtCompletion).toBeGreaterThanOrEqual(3);
+
+    // Once completed, advancing timers further does not draw more frames
+    jest.advanceTimersByTime(600);
+    expect(globalThis.mockContext.stroke).toHaveBeenCalledTimes(strokesAtCompletion);
+
+    // Resuming after completion restarts cleanly from t = 0
+    resumeLorenz();
+    jest.advanceTimersByTime(60);
+    expect(globalThis.mockContext.stroke.mock.calls.length).toBeGreaterThan(strokesAtCompletion);
+  });
+
+  it('handles missing canvas and calling stopLorenz before starting safely', () => {
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => stopLorenz()).not.toThrow();
-  });
-});
-
-// Skip the more complex tests that require proper module mocking
-describe.skip('Lorenz Attractor - Full Tests', () => {
-  // These tests are skipped because they require proper module mocking
-  // which is causing issues with the current Jest/Node setup
-  let drawLorenz, stopLorenz;
-  
-  beforeAll(() => {
-    // This would be where we'd set up proper mocks
-    // but we're skipping these tests for now
-  });
-  
-  it('should set up canvas and start animation', () => {
-    // Test implementation would go here
-    expect(true).toBe(true);
-  });
-  
-  it('should not start a new animation if one is already running', () => {
-    // Test implementation would go here
-    expect(true).toBe(true);
-  });
-  
-  it('should stop the animation and clear the interval', () => {
-    // Test implementation would go here
-    expect(true).toBe(true);
+    expect(() => drawLorenz()).not.toThrow();
+    expect(() => resumeLorenz()).not.toThrow();
+    errorSpy.mockRestore();
   });
 });
