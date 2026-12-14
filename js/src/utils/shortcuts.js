@@ -107,9 +107,20 @@ export const initializeKeyboardShortcuts = ({
     // Ignore other shortcuts while modal is open
     if (modalOpen) return;
 
-    if (key >= '1' && key <= '7') {
+    const SHORTCUT_VIZ_MAP = {
+      1: 'button1',
+      2: 'button2',
+      3: 'button3',
+      4: 'button4',
+      5: 'button5',
+      6: 'button6',
+      7: 'button7',
+      8: 'button10',
+    };
+
+    if (SHORTCUT_VIZ_MAP[key]) {
       e.preventDefault?.();
-      clickIfEnabled(`button${key}`);
+      clickIfEnabled(SHORTCUT_VIZ_MAP[key]);
       return;
     }
 

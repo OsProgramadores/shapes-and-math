@@ -263,6 +263,48 @@ p.draw(x, y, ctx, 1.5, pointColor);
 requestAnimationFrame(animate);`,
     sourcePath: 'js/src/visualizations/torus.js',
   },
+
+  drawFractalTree: {
+    title: 'Fractal Tree',
+    category: 'Math, Fractals & 3D',
+    summary:
+      'Draws a self-similar recursive tree by moving and rotating the Canvas coordinate system at every branch tip, then restoring the transform stack to branch in the opposite direction.',
+    concepts: [
+      'ctx.translate(0, -len) shifts the origin to the branch tip so child branches always draw from (0, 0).',
+      'ctx.save() and ctx.restore() push/pop the transform matrix so left and right branches do not interfere.',
+      'Tapering ctx.lineWidth and shifting HSL hue by recursion depth creates natural depth and leaf highlights.',
+    ],
+    apis: [
+      { name: 'ctx.translate()', url: `${MDN_CTX}translate` },
+      { name: 'ctx.rotate()', url: `${MDN_CTX}rotate` },
+      { name: 'ctx.save()', url: `${MDN_CTX}save` },
+      { name: 'ctx.restore()', url: `${MDN_CTX}restore` },
+      { name: 'ctx.lineWidth', url: `${MDN_CTX}lineWidth` },
+      { name: 'requestAnimationFrame()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame' },
+    ],
+    snippet: `// Recursive branch using Canvas transform stack
+const drawBranch = (ctx, len, depth, angle, wind) => {
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(0, -len);
+  ctx.lineWidth = Math.max(1, depth * 0.9);
+  ctx.stroke();
+
+  if (depth === 1) return;
+  ctx.translate(0, -len); // move origin to tip
+
+  ctx.save();
+  ctx.rotate(angle + wind);
+  drawBranch(ctx, len * 0.72, depth - 1, angle, wind);
+  ctx.restore();
+
+  ctx.save();
+  ctx.rotate(-angle + wind);
+  drawBranch(ctx, len * 0.72, depth - 1, angle, wind);
+  ctx.restore();
+};`,
+    sourcePath: 'js/src/visualizations/fractal-tree.js',
+  },
 };
 
 /**

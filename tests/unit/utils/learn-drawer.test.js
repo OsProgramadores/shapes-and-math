@@ -16,9 +16,10 @@ describe('Learn Content & Canvas Explorer Drawer', () => {
       'drawBoxes',
       'drawLorenz',
       'torusDraw',
+      'drawFractalTree',
     ];
 
-    it('provides complete educational metadata for all 7 visualizations', () => {
+    it('provides complete educational metadata for all 8 visualizations', () => {
       vizKeys.forEach((key) => {
         const entry = getLearnContent(key);
         expect(entry.title).toBeTruthy();

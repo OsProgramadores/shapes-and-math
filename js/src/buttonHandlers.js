@@ -6,6 +6,14 @@ import { drawStick, stopStick, resumeStick, setStickSpeed } from './visualizatio
 import { drawBoxes, stopBoxes, resumeBoxes, setBoxesSpeed } from './visualizations/boxes.js';
 import { drawLorenz, stopLorenz, resumeLorenz, setLorenzSpeed } from './visualizations/lorenz.js';
 import { drawTorus as torusDraw, stopTorus as torusStop, setTorusDetail, setTorusSpeed } from './visualizations/torus.js';
+import {
+  drawFractalTree,
+  stopFractalTree,
+  resumeFractalTree,
+  setFractalDepth,
+  setFractalAngle,
+  setFractalSway,
+} from './visualizations/fractal-tree.js';
 
 // Import state management and UI helpers
 import { setLastFunction, clearAllIntervals } from './state/appState.js';
@@ -98,16 +106,27 @@ const ANIMATION_FUNCTIONS = {
     renderMode: 'requestAnimationFrame',
     paramPanel: 'torus',
   },
+  drawFractalTree: {
+    buttonId: 'button10',
+    start: drawFractalTree,
+    stop: stopFractalTree,
+    resume: resumeFractalTree,
+    label: 'Fractal Tree',
+    mode: 'running',
+    renderMode: 'requestAnimationFrame',
+    paramPanel: 'fractal',
+  },
 };
 
 const BUTTON_MAP = {
-  1: 'drawPath',
-  2: 'drawConnection',
-  3: 'drawRand',
-  4: 'drawStick',
-  5: 'drawBoxes',
-  6: 'drawLorenz',
-  7: 'torusDraw',
+  button1: 'drawPath',
+  button2: 'drawConnection',
+  button3: 'drawRand',
+  button4: 'drawStick',
+  button5: 'drawBoxes',
+  button6: 'drawLorenz',
+  button7: 'torusDraw',
+  button10: 'drawFractalTree',
 };
 
 let activeFuncName = null;
@@ -189,6 +208,37 @@ const setupParameterControls = () => {
       setTorusSpeed(multiplier);
     });
   }
+
+  // Fractal Tree depth, branch angle & wind sway sliders
+  const fractalDepthSlider = document.getElementById('fractalDepthRange');
+  const fractalDepthOutput = document.getElementById('fractalDepthValue');
+  if (fractalDepthSlider) {
+    fractalDepthSlider.addEventListener('input', () => {
+      const depth = Number.parseInt(fractalDepthSlider.value, 10);
+      if (fractalDepthOutput) fractalDepthOutput.textContent = String(depth);
+      setFractalDepth(depth);
+    });
+  }
+
+  const fractalAngleSlider = document.getElementById('fractalAngleRange');
+  const fractalAngleOutput = document.getElementById('fractalAngleValue');
+  if (fractalAngleSlider) {
+    fractalAngleSlider.addEventListener('input', () => {
+      const angle = Number.parseInt(fractalAngleSlider.value, 10);
+      if (fractalAngleOutput) fractalAngleOutput.textContent = `${angle}°`;
+      setFractalAngle(angle);
+    });
+  }
+
+  const fractalSwaySlider = document.getElementById('fractalSwayRange');
+  const fractalSwayOutput = document.getElementById('fractalSwayValue');
+  if (fractalSwaySlider) {
+    fractalSwaySlider.addEventListener('input', () => {
+      const sway = Number.parseFloat(fractalSwaySlider.value);
+      if (fractalSwayOutput) fractalSwayOutput.textContent = `${sway.toFixed(1)}x`;
+      setFractalSway(sway);
+    });
+  }
 };
 
 /**
@@ -207,14 +257,10 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
   updateActionButtons({ hasContent: false, canStopResume: false, isPaused: false });
   showParameterPanel('vertices', null);
 
-  // Set up visualization buttons (1-7)
-  for (let i = 1; i <= 7; i++) {
-    const buttonId = `button${i}`;
+  // Set up visualization buttons
+  Object.entries(BUTTON_MAP).forEach(([buttonId, funcName]) => {
     const button = document.getElementById(buttonId);
-    if (!button) continue;
-
-    const funcName = BUTTON_MAP[i];
-    if (!funcName) continue;
+    if (!button) return;
 
     button.addEventListener('click', () => {
       const config = ANIMATION_FUNCTIONS[funcName];
@@ -252,13 +298,21 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
         const vertexQuantity = detailSlider ? Number.parseInt(detailSlider.value, 10) : 20;
         const speedMultiplier = speedSlider ? Number.parseFloat(speedSlider.value) : 1.0;
         config.start({ vertexQuantity, speedMultiplier });
+      } else if (config.paramPanel === 'fractal') {
+        const depthSlider = document.getElementById('fractalDepthRange');
+        const angleSlider = document.getElementById('fractalAngleRange');
+        const swaySlider = document.getElementById('fractalSwayRange');
+        const depth = depthSlider ? Number.parseInt(depthSlider.value, 10) : 9;
+        const angleDeg = angleSlider ? Number.parseInt(angleSlider.value, 10) : 25;
+        const sway = swaySlider ? Number.parseFloat(swaySlider.value) : 0.8;
+        config.start({ depth, angleDeg, sway });
       } else {
         config.start();
       }
 
       onAction?.();
     });
-  }
+  });
 
   // Clear Canvas Button (Button 8)
   const buttonClear = document.getElementById('button8');

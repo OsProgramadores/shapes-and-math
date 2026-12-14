@@ -55,21 +55,31 @@ export const updateStatusBadge = (status, label) => {
   }
 };
 
+const VIZ_BUTTON_IDS = [
+  'button1',
+  'button2',
+  'button3',
+  'button4',
+  'button5',
+  'button6',
+  'button7',
+  'button10',
+];
+
 /**
  * Highlights the active visualization button in the sidebar
  * @param {string|null} activeButtonId
  * @param {boolean} isRunning - Whether an animation loop is actively running
  */
 export const setActiveNavButton = (activeButtonId, isRunning = false) => {
-  for (let i = 1; i <= 7; i++) {
-    const id = `button${i}`;
+  VIZ_BUTTON_IDS.forEach((id) => {
     const btn = document.getElementById(id);
-    if (!btn) continue;
+    if (!btn) return;
     const isActive = id === activeButtonId;
     btn.classList?.toggle('is-active', isActive);
     btn.classList?.toggle('is-running', isActive && isRunning);
     btn.setAttribute?.('aria-pressed', String(isActive));
-  }
+  });
 };
 
 /**
@@ -105,7 +115,7 @@ export const updateCanvasHudMode = (modeLabel) => {
 
 /**
  * Displays the parameter group relevant to the active visualization
- * @param {'vertices'|'interval'|'lorenz'|'torus'} panelType
+ * @param {'vertices'|'interval'|'lorenz'|'torus'|'fractal'} panelType
  * @param {string|null} titleSuffix - Optional active visualization name
  */
 export const showParameterPanel = (panelType, titleSuffix = null) => {
@@ -114,6 +124,7 @@ export const showParameterPanel = (panelType, titleSuffix = null) => {
     interval: document.getElementById('paramInterval'),
     lorenz: document.getElementById('paramLorenz'),
     torus: document.getElementById('paramTorus'),
+    fractal: document.getElementById('paramFractal'),
   };
 
   Object.entries(panels).forEach(([key, el]) => {
