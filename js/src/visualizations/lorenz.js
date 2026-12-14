@@ -1,5 +1,6 @@
 import { setupCanvas } from '../app.js';
 import { registerInterval } from '../state/appState.js';
+import { getCanvasPalette } from '../utils/theme.js';
 
 // Store animation state in an object to ensure proper scoping
 const lorenzState = {
@@ -29,7 +30,7 @@ const drawLorenzAttractor = (c, context, points, time) => {
     context.lineTo(centerX + (x * scale), centerY + (y * scale));
   }
 
-  context.strokeStyle = "#990099";
+  context.strokeStyle = getCanvasPalette().lorenz;
   context.stroke();
 }
 

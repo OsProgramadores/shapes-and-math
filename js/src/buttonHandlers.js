@@ -7,18 +7,19 @@ import { drawBoxes, stopBoxes } from './visualizations/boxes.js';
 import { drawLorenz, stopLorenz } from './visualizations/lorenz.js';
 import { drawTorus as torusDraw, stopTorus as torusStop } from './visualizations/torus.js';
 
-// Import state management
+// Import state management and UI helpers
 import { setLastFunction, clearAllIntervals } from './state/appState.js';
+import { updateStatusBadge, setActiveNavButton } from './utils/ui.js';
 
 // Animation function map for easier management
 const ANIMATION_FUNCTIONS = {
-  drawPath: { start: drawPath, stop: null },
-  drawConnection: { start: drawConnection, stop: null },
-  drawRand: { start: drawRand, stop: stopRand },
-  drawStick: { start: drawStick, stop: stopStick },
-  drawBoxes: { start: drawBoxes, stop: stopBoxes },
-  drawLorenz: { start: drawLorenz, stop: stopLorenz },
-  torusDraw: { start: torusDraw, stop: torusStop }
+  drawPath: { start: drawPath, stop: null, label: 'Draw Path', mode: 'static' },
+  drawConnection: { start: drawConnection, stop: null, label: 'Connections', mode: 'static' },
+  drawRand: { start: drawRand, stop: stopRand, label: 'Random Shapes', mode: 'running' },
+  drawStick: { start: drawStick, stop: stopStick, label: 'Stick Figures', mode: 'running' },
+  drawBoxes: { start: drawBoxes, stop: stopBoxes, label: 'Boxes', mode: 'running' },
+  drawLorenz: { start: drawLorenz, stop: stopLorenz, label: 'Lorenz Attractor', mode: 'running' },
+  torusDraw: { start: torusDraw, stop: torusStop, label: '3D Torus', mode: 'running' }
 };
 
 const stopAllAnimations = () => {
@@ -39,10 +40,13 @@ const stopAllAnimations = () => {
  * @param {Function} clear - Function to clear the canvas
  * @param {Function} setLastFunc - Function to set the last called function
  */
-export const setupButtonListeners = (clear, setLastFunc = setLastFunction) => {
+export const setupButtonListeners = (clear, setLastFunc = setLastFunction, options = {}) => {
+  const { onAction } = options;
+
   // Set up animation buttons (1-7)
   for (let i = 1; i <= 7; i++) {
-    const button = document.getElementById(`button${i}`);
+    const buttonId = `button${i}`;
+    const button = document.getElementById(buttonId);
     if (!button) continue;
     
     // Map button numbers to their corresponding animation functions
@@ -60,6 +64,7 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction) => {
     if (!funcName) continue;
     
     button.addEventListener('click', () => {
+      const config = ANIMATION_FUNCTIONS[funcName];
       console.log('Starting animation:', funcName);
       
       // Stop any currently running animation before clearing and switching
@@ -68,9 +73,12 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction) => {
       // Clear the canvas and reset state
       clear();
       
-      // Track the active function after state reset, then start it
+      // Track the active function after state reset, update UI, then start it
       setLastFunc(funcName);
-      ANIMATION_FUNCTIONS[funcName].start();
+      setActiveNavButton(buttonId);
+      updateStatusBadge(config.mode, `${config.label} · ${config.mode === 'running' ? 'Running' : 'Static'}`);
+      config.start();
+      onAction?.();
     });
   }
 
@@ -81,6 +89,9 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction) => {
       console.log('Clear canvas button clicked');
       stopAllAnimations();
       clear();
+      setActiveNavButton(null);
+      updateStatusBadge('idle', 'Idle');
+      onAction?.();
     });
   }
   
@@ -95,11 +106,14 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction) => {
       
       try {
         stopAllAnimations();
+        updateStatusBadge('idle', 'Stopped');
         console.log('All animations stopped');
       } catch (error) {
         console.error('Error stopping animations:', error);
         clearAllIntervals();
+        updateStatusBadge('idle', 'Stopped');
       }
+      onAction?.();
     });
   }
 };

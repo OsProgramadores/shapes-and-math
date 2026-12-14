@@ -49,13 +49,12 @@ Email: [mpinheir@gmail.com](mailto:mpinheir@gmail.com "Email")
    npm test
    ```
 
-4. **Open in browser**
-   - Simply open `index.html` in your preferred web browser
-   - For local development, you can use a simple HTTP server like:
-     ```bash
-     npx http-server
-     ```
-     Then open `http://localhost:8080` in your browser
+4. **Run locally in your browser**
+   Because the app uses native JavaScript ES modules (`<script type="module">`), it must be served over HTTP rather than opened via `file://`:
+   ```bash
+   npm start
+   ```
+   Then open `http://localhost:8080` in your browser (or set `PORT=3000 npm start` to use a different port).
 
 ## Contributing
 

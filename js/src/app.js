@@ -11,7 +11,8 @@ import { resetState, setLastFunction } from './state/appState.js';
 
 // Utilities
 import { clearCanvas } from './utils/canvas.js';
-import { initializeSlider } from './utils/ui.js';
+import { initializeSlider, initializeMobileDrawer } from './utils/ui.js';
+import { initializeTheme } from './utils/theme.js';
 
 // Re-export commonly used utilities for backward compatibility
 export { getRandomColor, get_random_color } from './utils/color.js';
@@ -26,11 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
       throw new Error('Failed to initialize canvas');
     }
 
-    // Initialize UI components
+    // Initialize theme and UI components
+    initializeTheme();
     initializeSlider();
+    const drawer = initializeMobileDrawer();
     
     // Set up button listeners
-    setupButtonListeners(clear, setLastFunction);
+    setupButtonListeners(clear, setLastFunction, { onAction: drawer.close });
     
     console.log('Application initialized successfully');
   } catch (error) {

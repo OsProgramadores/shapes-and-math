@@ -1,4 +1,5 @@
 import { get_random_color } from '../../utils/color.js';
+import { getCanvasInkColor } from '../../utils/theme.js';
 import { Line } from './line.js';
 //Class stick provides a method to draw a 2 dimensional stick from a x and a y coordinate and a specific radius
 export class Stick {
@@ -23,6 +24,7 @@ export class Stick {
 
   draw() {
     this.drawCircle(this.context, this.x, this.y, this.radius, get_random_color());
+    this.context.strokeStyle = getCanvasInkColor();
 
     var line1 = new Line(this.context, this.x, this.y + this.radius, this.x, this.y + 2*this.radius);
     line1.draw();

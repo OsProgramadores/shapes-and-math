@@ -2,6 +2,8 @@
  * Canvas utility functions
  */
 
+import { getCanvasInkColor } from './theme.js';
+
 /**
  * Sets up and returns a canvas context
  * @returns {[HTMLCanvasElement, CanvasRenderingContext2D]|[null, null]} Canvas and context or nulls if setup fails
@@ -32,7 +34,8 @@ export const clearCanvas = (canvas, context) => {
     console.error('Cannot clear canvas: canvas or context not provided');
     return;
   }
+  const ink = getCanvasInkColor();
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = '#000000';
-  context.fillStyle = '#000000';
+  context.strokeStyle = ink;
+  context.fillStyle = ink;
 };

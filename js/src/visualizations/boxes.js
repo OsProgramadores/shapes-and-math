@@ -1,6 +1,7 @@
 import { setupCanvas } from '../app.js';
 import { Rectangle } from '../core/shapes/rectangle.js';
 import { registerInterval } from '../state/appState.js';
+import { getCanvasInkColor } from '../utils/theme.js';
 
 let continueAnime = true;
 let myVarInterval = null;
@@ -16,6 +17,7 @@ const drawRandonRectangle = (c, context) => {
 
   let myRectangle = new Rectangle(context, x1, y1, width, height);
   if (!continueAnime){ return; }
+  context.strokeStyle = getCanvasInkColor();
   myRectangle.draw();
 }
 

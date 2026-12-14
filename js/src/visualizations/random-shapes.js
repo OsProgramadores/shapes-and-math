@@ -1,5 +1,6 @@
 import { setupCanvas, get_random_color } from '../app.js';
 import { registerInterval } from '../state/appState.js';
+import { getCanvasInkColor } from '../utils/theme.js';
 
 let myVarInterval = 0;
 let continueAnime = true;
@@ -61,6 +62,8 @@ const drawTriangle = (context, x1, y1, x2, y2, x3, y3, color) => {
 //draws multiple shapes
 const drawShapes = (c, context) => {
   if (!continueAnime){ return; }
+
+  context.strokeStyle = getCanvasInkColor();
 
   //Determines Canvas dimennsion
   const windowWidth = c.width

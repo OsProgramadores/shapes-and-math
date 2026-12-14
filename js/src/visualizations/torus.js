@@ -1,6 +1,7 @@
 import { setupCanvas } from '../app.js';
 import { Point } from '../core/shapes/point.js';
 import { registerAnimationFrame } from '../state/appState.js';
+import { getCanvasPalette } from '../utils/theme.js';
 
 let continuaAnime = true;
 let toroide = null;
@@ -42,6 +43,7 @@ class Torus {
         
         let x, y;
         let p = new Point();
+        const pointColor = getCanvasPalette().torus;
         for (let i = 0; i < this.numVertexes; i++) {
             p.x = this.point[i].x;
             p.y = this.point[i].y;
@@ -55,7 +57,7 @@ class Torus {
             y = p.getProjection(this.distance, p.y, h / 2.0, 100.0);
             
             // Draw the point with the current context
-            p.draw(x, y, context);
+            p.draw(x, y, context, 1.5, pointColor);
         }
     }
     update() {
