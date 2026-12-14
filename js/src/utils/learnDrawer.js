@@ -161,17 +161,22 @@ export const initializeLearnDrawer = () => {
 
   let openState = false;
 
-  const setOpen = (nextOpen) => {
+  const setOpen = (nextOpen, restoreFocus = false) => {
+    const prevOpen = openState;
     openState = Boolean(nextOpen);
     drawer?.classList?.toggle('is-open', openState);
     backdrop?.classList?.toggle('is-open', openState);
     drawer?.setAttribute?.('aria-hidden', String(!openState));
     toggleBtn?.classList?.toggle('is-active', openState);
     toggleBtn?.setAttribute?.('aria-expanded', String(openState));
+
+    if (prevOpen && !openState && restoreFocus) {
+      toggleBtn?.focus?.();
+    }
   };
 
   const open = () => setOpen(true);
-  const close = () => setOpen(false);
+  const close = (restoreFocus = false) => setOpen(false, restoreFocus);
   const toggle = () => setOpen(!openState);
   const isOpen = () => openState;
 
@@ -179,12 +184,15 @@ export const initializeLearnDrawer = () => {
   updateLearnDrawerContent(null);
 
   toggleBtn?.addEventListener?.('click', toggle);
-  closeBtn?.addEventListener?.('click', close);
-  backdrop?.addEventListener?.('click', close);
+  closeBtn?.addEventListener?.('click', () => close(true));
+  backdrop?.addEventListener?.('click', () => close(false));
 
   document.addEventListener?.('keydown', (e) => {
+    if (document.getElementById('shortcutsModal')?.classList?.contains('is-open')) {
+      return;
+    }
     if (e.key === 'Escape' && openState) {
-      close();
+      close(true);
     }
   });
 

@@ -182,26 +182,33 @@ export const initializeMobileDrawer = () => {
   const openBtn = document.getElementById('mobileMenuBtn');
   const closeBtn = document.getElementById('mobileCloseBtn');
 
-  const setOpen = (open) => {
+  const setOpen = (open, restoreFocus = false) => {
+    const wasOpen = Boolean(sidebar?.classList?.contains('is-open'));
     sidebar?.classList?.toggle('is-open', open);
     backdrop?.classList?.toggle('is-open', open);
     openBtn?.setAttribute?.('aria-expanded', String(open));
+    if (wasOpen && !open && restoreFocus) {
+      openBtn?.focus?.();
+    }
   };
 
   const open = () => setOpen(true);
-  const close = () => setOpen(false);
+  const close = (restoreFocus = false) => setOpen(false, restoreFocus);
 
   openBtn?.addEventListener?.('click', () => {
     const isCurrentlyOpen = Boolean(sidebar?.classList?.contains('is-open'));
     setOpen(!isCurrentlyOpen);
   });
 
-  closeBtn?.addEventListener?.('click', close);
-  backdrop?.addEventListener?.('click', close);
+  closeBtn?.addEventListener?.('click', () => close(true));
+  backdrop?.addEventListener?.('click', () => close(false));
 
   document.addEventListener?.('keydown', (e) => {
+    if (document.getElementById('shortcutsModal')?.classList?.contains('is-open')) {
+      return;
+    }
     if (e.key === 'Escape' && sidebar?.classList?.contains('is-open')) {
-      close();
+      close(true);
     }
   });
 

@@ -19,6 +19,8 @@
 </head>
 
 <body>
+    <a href="#canvasStage" class="skip-link">Skip to canvas</a>
+
     <header class="app-header">
         <div class="header-left">
             <button type="button" id="mobileMenuBtn" class="icon-button mobile-menu-btn" aria-label="Open controls menu" aria-expanded="false" aria-controls="controlSidebar">
@@ -53,6 +55,14 @@
                     <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
                 <span class="header-pill-label">Learn / Code</span>
+            </button>
+
+            <button type="button" id="shortcutsBtn" class="icon-button" aria-label="Keyboard shortcuts (?)" title="Keyboard shortcuts (?)" aria-expanded="false" aria-controls="shortcutsModal">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
             </button>
 
             <button type="button" id="themeToggle" class="icon-button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="false">
@@ -288,7 +298,7 @@
         </aside>
 
         <div class="main-content">
-            <div class="canvas-stage">
+            <div id="canvasStage" class="canvas-stage" tabindex="-1">
                 <div id="divCanvas"></div>
 
                 <!-- Empty-State Overlay -->
@@ -380,6 +390,57 @@
             </div>
         </aside>
     </main>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcutsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="shortcutsModalTitle" class="modal-title">Keyboard Shortcuts</h2>
+                <button type="button" id="shortcutsCloseBtn" class="icon-button" aria-label="Close keyboard shortcuts">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <ul class="shortcut-list">
+                    <li class="shortcut-row">
+                        <span>Switch visualizations</span>
+                        <span class="shortcut-keys"><kbd>1</kbd><span class="key-sep">–</span><kbd>7</kbd></span>
+                    </li>
+                    <li class="shortcut-row">
+                        <span>Stop / Resume animation</span>
+                        <span class="shortcut-keys"><kbd>Space</kbd></span>
+                    </li>
+                    <li class="shortcut-row">
+                        <span>Clear canvas</span>
+                        <span class="shortcut-keys"><kbd>C</kbd></span>
+                    </li>
+                    <li class="shortcut-row">
+                        <span>Save canvas as PNG</span>
+                        <span class="shortcut-keys"><kbd>S</kbd></span>
+                    </li>
+                    <li class="shortcut-row">
+                        <span>Toggle Learn / Code drawer</span>
+                        <span class="shortcut-keys"><kbd>L</kbd></span>
+                    </li>
+                    <li class="shortcut-row">
+                        <span>Toggle Dark / Light theme</span>
+                        <span class="shortcut-keys"><kbd>D</kbd></span>
+                    </li>
+                    <li class="shortcut-row">
+                        <span>Show / Hide shortcuts</span>
+                        <span class="shortcut-keys"><kbd>?</kbd></span>
+                    </li>
+                    <li class="shortcut-row">
+                        <span>Close drawer or dialog</span>
+                        <span class="shortcut-keys"><kbd>Esc</kbd></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
     <!-- JavaScript -->
     <script type="module" src="js/src/app.js"></script>
