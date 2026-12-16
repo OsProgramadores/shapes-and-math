@@ -49,7 +49,7 @@ describe('App & ButtonHandlers Integration', () => {
     expect(document.getElementById('buttonSave').disabled).toBe(true);
   });
 
-  it('exercises all 11 visualizations, context-aware sliders, Stop/Resume, Save PNG, and Clear', () => {
+  it('exercises all 12 visualizations, context-aware sliders, Stop/Resume, Save PNG, and Clear', () => {
     bootstrapAppDom();
 
     // 1. Draw Path + live vertices slider redraw
@@ -174,6 +174,39 @@ describe('App & ButtonHandlers Integration', () => {
     fourierSpeed.value = '1.6';
     fourierSpeed.dispatchEvent(new Event('input'));
     expect(document.getElementById('fourierSpeedValue').textContent).toBe('1.6x');
+
+    // 12. Julia / Mandelbrot Fractals + type toggle, c_re/c_im/maxIter sliders, Preset, Reset View
+    document.getElementById('button14').click();
+    expect(document.getElementById('paramFractalSet').classList.contains('is-hidden')).toBe(false);
+    expect(document.getElementById('statusText').textContent).toBe('Julia Set · Running');
+
+    document.getElementById('fractalMandelBtn').click();
+    expect(document.getElementById('statusText').textContent).toBe('Mandelbrot · Static');
+    expect(document.getElementById('juliaSlidersWrap').classList.contains('is-hidden')).toBe(true);
+
+    document.getElementById('fractalJuliaBtn').click();
+    expect(document.getElementById('juliaSlidersWrap').classList.contains('is-hidden')).toBe(false);
+
+    const juliaRe = document.getElementById('juliaReRange');
+    juliaRe.value = '-0.50';
+    juliaRe.dispatchEvent(new Event('input'));
+    expect(document.getElementById('juliaReValue').textContent).toBe('-0.50');
+
+    const juliaIm = document.getElementById('juliaImRange');
+    juliaIm.value = '0.45';
+    juliaIm.dispatchEvent(new Event('input'));
+    expect(document.getElementById('juliaImValue').textContent).toBe('0.45');
+
+    const fractalIter = document.getElementById('fractalIterRange');
+    fractalIter.value = '48';
+    fractalIter.dispatchEvent(new Event('input'));
+    expect(document.getElementById('fractalIterValue').textContent).toBe('48');
+
+    document.getElementById('fractalPresetBtn').click();
+    document.getElementById('fractalResetViewBtn').click();
+
+    // Switch back to Fourier to test Stop -> Resume toggle on running animation
+    document.getElementById('button13').click();
 
     // Stop -> Resume toggle
     const stopBtn = document.getElementById('button9');

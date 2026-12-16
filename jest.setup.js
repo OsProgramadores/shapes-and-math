@@ -13,6 +13,12 @@ export const createMockCanvasContext = () => ({
   fillRect: jest.fn(),
   strokeRect: jest.fn(),
   drawImage: jest.fn(),
+  createImageData: jest.fn((w, h) => ({
+    width: w,
+    height: h,
+    data: new Uint8ClampedArray(Math.max(1, w) * Math.max(1, h) * 4),
+  })),
+  putImageData: jest.fn(),
   beginPath: jest.fn(),
   closePath: jest.fn(),
   moveTo: jest.fn(),

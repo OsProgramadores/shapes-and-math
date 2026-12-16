@@ -20,9 +20,10 @@ describe('Learn Content & Canvas Explorer Drawer', () => {
       'drawBezierCurve',
       'drawSpirograph',
       'drawFourier',
+      'drawFractalSet',
     ];
 
-    it('provides complete educational metadata for all 11 visualizations', () => {
+    it('provides complete educational metadata for all 12 visualizations', () => {
       vizKeys.forEach((key) => {
         const entry = getLearnContent(key);
         expect(entry.title).toBeTruthy();

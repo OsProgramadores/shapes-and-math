@@ -40,6 +40,17 @@ import {
   setFourierHarmonics,
   setFourierSpeed,
 } from './visualizations/fourier.js';
+import {
+  drawFractalSet,
+  stopFractalSet,
+  teardownFractalSet,
+  resumeFractalSet,
+  setFractalSetType,
+  setJuliaConstant,
+  setFractalMaxIter,
+  resetFractalView,
+  cycleJuliaPreset,
+} from './visualizations/fractal-set.js';
 
 // Import state management and UI helpers
 import { setLastFunction, clearAllIntervals } from './state/appState.js';
@@ -173,6 +184,17 @@ const ANIMATION_FUNCTIONS = {
     renderMode: 'requestAnimationFrame',
     paramPanel: 'fourier',
   },
+  drawFractalSet: {
+    buttonId: 'button14',
+    start: drawFractalSet,
+    stop: stopFractalSet,
+    teardown: teardownFractalSet,
+    resume: resumeFractalSet,
+    label: 'Julia / Mandelbrot',
+    mode: 'running',
+    renderMode: 'ImageData · Pixel Buffer',
+    paramPanel: 'fractalSet',
+  },
 };
 
 const BUTTON_MAP = {
@@ -187,6 +209,7 @@ const BUTTON_MAP = {
   button11: 'drawBezierCurve',
   button12: 'drawSpirograph',
   button13: 'drawFourier',
+  button14: 'drawFractalSet',
 };
 
 let activeFuncName = null;
@@ -429,6 +452,89 @@ const setupParameterControls = () => {
     if (fourierSpeedOutput) fourierSpeedOutput.textContent = `${speed.toFixed(1)}x`;
     setFourierSpeed(speed);
   });
+
+  // Julia / Mandelbrot Fractal controls
+  const juliaBtn = document.getElementById('fractalJuliaBtn');
+  const mandelBtn = document.getElementById('fractalMandelBtn');
+  const juliaSlidersWrap = document.getElementById('juliaSlidersWrap');
+  const juliaReSlider = document.getElementById('juliaReRange');
+  const juliaReOutput = document.getElementById('juliaReValue');
+  const juliaImSlider = document.getElementById('juliaImRange');
+  const juliaImOutput = document.getElementById('juliaImValue');
+  const fractalIterSlider = document.getElementById('fractalIterRange');
+  const fractalIterOutput = document.getElementById('fractalIterValue');
+  const fractalPresetBtn = document.getElementById('fractalPresetBtn');
+  const fractalResetViewBtn = document.getElementById('fractalResetViewBtn');
+
+  const selectFractalType = (type) => {
+    const isJulia = type === 'julia';
+    juliaBtn?.classList?.toggle('is-selected', isJulia);
+    juliaBtn?.setAttribute?.('aria-pressed', String(isJulia));
+    mandelBtn?.classList?.toggle('is-selected', !isJulia);
+    mandelBtn?.setAttribute?.('aria-pressed', String(!isJulia));
+    juliaSlidersWrap?.classList?.toggle('is-hidden', !isJulia);
+    setFractalSetType(type);
+
+    if (activeFuncName === 'drawFractalSet') {
+      isPaused = !isJulia;
+      setActiveNavButton('button14', isJulia);
+      updateStatusBadge(isJulia ? 'running' : 'static', isJulia ? 'Julia Set · Running' : 'Mandelbrot · Static');
+      updateActionButtons({ hasContent: true, canStopResume: isJulia, isPaused: false });
+    }
+  };
+
+  juliaBtn?.addEventListener('click', () => selectFractalType('julia'));
+  mandelBtn?.addEventListener('click', () => selectFractalType('mandelbrot'));
+
+  const syncJuliaSliders = (re, im) => {
+    if (juliaReSlider && document.activeElement !== juliaReSlider) juliaReSlider.value = re.toFixed(2);
+    if (juliaReOutput) juliaReOutput.textContent = re.toFixed(2);
+    if (juliaImSlider && document.activeElement !== juliaImSlider) juliaImSlider.value = im.toFixed(2);
+    if (juliaImOutput) juliaImOutput.textContent = im.toFixed(2);
+  };
+
+  const pauseJuliaAfterManualEdit = () => {
+    if (activeFuncName !== 'drawFractalSet') return;
+    isPaused = true;
+    setActiveNavButton('button14', false);
+    updateStatusBadge('paused', 'Julia Set · Paused');
+    updateActionButtons({ hasContent: true, canStopResume: true, isPaused: true });
+  };
+
+  juliaReSlider?.addEventListener('input', () => {
+    const re = Number.parseFloat(juliaReSlider.value);
+    if (juliaReOutput) juliaReOutput.textContent = re.toFixed(2);
+    setJuliaConstant({ re });
+    pauseJuliaAfterManualEdit();
+  });
+
+  juliaImSlider?.addEventListener('input', () => {
+    const im = Number.parseFloat(juliaImSlider.value);
+    if (juliaImOutput) juliaImOutput.textContent = im.toFixed(2);
+    setJuliaConstant({ im });
+    pauseJuliaAfterManualEdit();
+  });
+
+  fractalIterSlider?.addEventListener('input', () => {
+    const maxIter = Number.parseInt(fractalIterSlider.value, 10);
+    if (fractalIterOutput) fractalIterOutput.textContent = String(maxIter);
+    setFractalMaxIter(maxIter);
+  });
+
+  fractalPresetBtn?.addEventListener('click', () => {
+    juliaBtn?.classList?.add('is-selected');
+    juliaBtn?.setAttribute?.('aria-pressed', 'true');
+    mandelBtn?.classList?.remove('is-selected');
+    mandelBtn?.setAttribute?.('aria-pressed', 'false');
+    juliaSlidersWrap?.classList?.remove('is-hidden');
+    const preset = cycleJuliaPreset();
+    syncJuliaSliders(preset.re, preset.im);
+    pauseJuliaAfterManualEdit();
+  });
+
+  fractalResetViewBtn?.addEventListener('click', () => {
+    resetFractalView();
+  });
 };
 
 /**
@@ -534,6 +640,35 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
         const harmonics = harmonicsSlider ? Number.parseInt(harmonicsSlider.value, 10) : 5;
         const speed = speedSlider ? Number.parseFloat(speedSlider.value) : 1.0;
         config.start({ type, harmonics, speed });
+      } else if (config.paramPanel === 'fractalSet') {
+        const mandelBtn = document.getElementById('fractalMandelBtn');
+        const reSlider = document.getElementById('juliaReRange');
+        const reOutput = document.getElementById('juliaReValue');
+        const imSlider = document.getElementById('juliaImRange');
+        const imOutput = document.getElementById('juliaImValue');
+        const iterSlider = document.getElementById('fractalIterRange');
+        const type = mandelBtn?.classList?.contains('is-selected') ? 'mandelbrot' : 'julia';
+        const re = reSlider ? Number.parseFloat(reSlider.value) : -0.7;
+        const im = imSlider ? Number.parseFloat(imSlider.value) : 0.27;
+        const maxIter = iterSlider ? Number.parseInt(iterSlider.value, 10) : 64;
+        const isJulia = type === 'julia';
+        setActiveNavButton(buttonId, isJulia);
+        updateStatusBadge(isJulia ? 'running' : 'static', isJulia ? 'Julia Set · Running' : 'Mandelbrot · Static');
+        updateActionButtons({ hasContent: true, canStopResume: isJulia, isPaused: false });
+        config.start({
+          type,
+          re,
+          im,
+          maxIter,
+          onStateChange: (state) => {
+            if (state.type === 'julia') {
+              if (reSlider && document.activeElement !== reSlider) reSlider.value = state.re.toFixed(2);
+              if (reOutput) reOutput.textContent = state.re.toFixed(2);
+              if (imSlider && document.activeElement !== imSlider) imSlider.value = state.im.toFixed(2);
+              if (imOutput) imOutput.textContent = state.im.toFixed(2);
+            }
+          },
+        });
       } else {
         config.start();
       }

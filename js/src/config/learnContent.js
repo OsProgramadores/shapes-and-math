@@ -422,6 +422,45 @@ ctx.strokeStyle = grad;
 ctx.stroke();`,
     sourcePath: 'js/src/visualizations/fourier.js',
   },
+
+  drawFractalSet: {
+    title: 'Julia & Mandelbrot Fractals',
+    category: 'Math, Fractals & 3D',
+    summary:
+      'Computes escape-time fractals in the complex plane (z → z² + c) and writes every pixel’s RGBA color directly into a raw ImageData byte buffer before painting the frame in one call.',
+    concepts: [
+      'ctx.createImageData(w, h) allocates a flat Uint8ClampedArray of 4 bytes per pixel: [R, G, B, A].',
+      'For Mandelbrot, z starts at 0 and c is each pixel; for Julia, z starts at each pixel while c is a tunable constant.',
+      'ctx.putImageData() flushes all pixel bytes at once — orders of magnitude faster than calling fillRect() per pixel.',
+    ],
+    apis: [
+      { name: 'ctx.createImageData()', url: `${MDN_CTX}createImageData` },
+      { name: 'ImageData.data', url: 'https://developer.mozilla.org/en-US/docs/Web/API/ImageData/data' },
+      { name: 'ctx.putImageData()', url: `${MDN_CTX}putImageData` },
+      { name: 'Uint8ClampedArray', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8ClampedArray' },
+      { name: 'requestAnimationFrame()', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame' },
+    ],
+    snippet: `// Allocate an RGBA pixel buffer (4 bytes per pixel)
+const imageData = ctx.createImageData(width, height);
+const data = imageData.data;
+
+let offset = 0;
+for (let py = 0; py < height; py++) {
+  for (let px = 0; px < width; px++) {
+    const iter = escapeTime(px, py, cRe, cIm, maxIter);
+    const [r, g, b] = palette(iter, maxIter);
+    data[offset]     = r;   // Red   (0-255)
+    data[offset + 1] = g;   // Green (0-255)
+    data[offset + 2] = b;   // Blue  (0-255)
+    data[offset + 3] = 255; // Alpha (opaque)
+    offset += 4;
+  }
+}
+
+// Paint the entire pixel buffer in one draw call
+ctx.putImageData(imageData, 0, 0);`,
+    sourcePath: 'js/src/visualizations/fractal-set.js',
+  },
 };
 
 /**

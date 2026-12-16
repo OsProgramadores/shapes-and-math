@@ -453,7 +453,8 @@ input {
     margin-bottom: 0;
 }
 
-.param-group.is-hidden {
+.param-group.is-hidden,
+.param-stack.is-hidden {
     display: none;
 }
 
@@ -522,6 +523,12 @@ input {
     background-color: var(--bg-surface-hover);
     border-color: var(--border-strong);
     color: var(--text-primary);
+}
+
+.param-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
 }
 
 .slider-label {

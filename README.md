@@ -22,6 +22,7 @@ Email: [mpinheir@gmail.com](mailto:mpinheir@gmail.com "Email")
 - **Interactive Bézier Curves**: Draggable Cubic and Quadratic Bézier curve playground with De Casteljau tangent construction (`bezierCurveTo`, `quadraticCurveTo`, `setLineDash`, Pointer Events)
 - **Spirograph (Hypotrochoid)**: Glowing parametric geometric curves with live radius/offset/speed sliders, pattern randomizer, and GCD-computed closed periods (`lineWidth`, `lineCap`, `shadowBlur`, `requestAnimationFrame`)
 - **Fourier Series Epicycles**: Chained rotating circles synthesizing Square, Sawtooth, and Triangle waves live with gradient-stroked waveforms (`createLinearGradient`, `arc`, `setLineDash`, `requestAnimationFrame`)
+- **Julia & Mandelbrot Fractals**: Direct RGBA pixel-buffer fractal explorer with orbital Julia animation, classic presets, complex-constant sliders, and click/tap-to-zoom (`createImageData`, `Uint8ClampedArray`, `putImageData`)
 
 ### Controls & Studio Features
 - **Dark / Light Theme**: Studio dark theme by default with a light theme toggle (saved in `localStorage`)

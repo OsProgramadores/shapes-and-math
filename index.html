@@ -243,6 +243,18 @@
                             <span class="btn-label">Fourier Epicycles</span>
                             <span class="nav-live-dot" aria-hidden="true"></span>
                         </button>
+
+                        <button type="button" id="button14" class="button" aria-label="Julia and Mandelbrot Fractals" aria-pressed="false">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="13.5" cy="12" r="5"></circle>
+                                <circle cx="6.2" cy="12" r="2.3"></circle>
+                                <circle cx="13.5" cy="5.2" r="1.6"></circle>
+                                <circle cx="13.5" cy="18.8" r="1.6"></circle>
+                                <circle cx="3" cy="12" r="0.9" fill="currentColor"></circle>
+                            </svg>
+                            <span class="btn-label">Julia / Mandelbrot</span>
+                            <span class="nav-live-dot" aria-hidden="true"></span>
+                        </button>
                     </div>
                 </div>
             </nav>
@@ -453,6 +465,54 @@
                             <div class="slider-wrapper">
                                 <input type="range" min="0.2" max="2.5" step="0.1" value="1.0" class="slider" id="fourierSpeedRange" aria-label="Fourier epicycle rotation speed">
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Julia / Mandelbrot Fractal controls -->
+                <div class="param-group is-hidden" id="paramFractalSet">
+                    <div class="param-stack">
+                        <div>
+                            <div class="slider-label">
+                                <span>Fractal Type</span>
+                            </div>
+                            <div class="segmented-control" role="group" aria-label="Fractal set type">
+                                <button type="button" id="fractalJuliaBtn" class="segmented-btn is-selected" aria-pressed="true">Julia</button>
+                                <button type="button" id="fractalMandelBtn" class="segmented-btn" aria-pressed="false">Mandelbrot</button>
+                            </div>
+                        </div>
+                        <div id="juliaSlidersWrap" class="param-stack">
+                            <div>
+                                <div class="slider-label">
+                                    <label for="juliaReRange">Real (c<sub>re</sub>)</label>
+                                    <span class="slider-value" id="juliaReValue">-0.70</span>
+                                </div>
+                                <div class="slider-wrapper">
+                                    <input type="range" min="-1.20" max="1.20" step="0.01" value="-0.70" class="slider" id="juliaReRange" aria-label="Julia real constant">
+                                </div>
+                            </div>
+                            <div>
+                                <div class="slider-label">
+                                    <label for="juliaImRange">Imag (c<sub>im</sub>)</label>
+                                    <span class="slider-value" id="juliaImValue">0.27</span>
+                                </div>
+                                <div class="slider-wrapper">
+                                    <input type="range" min="-1.20" max="1.20" step="0.01" value="0.27" class="slider" id="juliaImRange" aria-label="Julia imaginary constant">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="slider-label">
+                                <label for="fractalIterRange">Max Iterations</label>
+                                <span class="slider-value" id="fractalIterValue">64</span>
+                            </div>
+                            <div class="slider-wrapper">
+                                <input type="range" min="24" max="160" step="4" value="64" class="slider" id="fractalIterRange" aria-label="Maximum escape iterations">
+                            </div>
+                        </div>
+                        <div class="param-action-row">
+                            <button type="button" id="fractalPresetBtn" class="param-action-btn">Next Preset</button>
+                            <button type="button" id="fractalResetViewBtn" class="param-action-btn">Reset View</button>
                         </div>
                     </div>
                 </div>
