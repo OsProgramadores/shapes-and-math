@@ -30,22 +30,21 @@ export const selectDots = (qtyDots, canvas) => {
 export const connectDots = (context, dots, color) => {
   // dots is array of x,y coordinates
   // color is the color to be used to color inside the polygon formed after connecting the dots
-  var i, x, y, x1, y1, dot, dot1;
 
   //connects all dots on array dots
-  for (i = 0; i < (dots.length - 1); i++) {
-    dot = dots[i];
-    dot1 = dots[i + 1];
-    x = dot[0];
-    y = dot[1];
-    x1 = dot1[0];
-    y1 = dot1[1];
+  for (let i = 0; i < (dots.length - 1); i++) {
+    const dot = dots[i];
+    const dot1 = dots[i + 1];
+    const x = dot[0];
+    const y = dot[1];
+    const x1 = dot1[0];
+    const y1 = dot1[1];
     buildLine(context, x, y, x1, y1, color);
   }
 }
 
 const draw = () => {
-  var [c,context] = setupCanvas();
+  const [c, context] = setupCanvas();
   let quantity = getQuantityOfDotsSelectedByUser();
   connectDots(context, selectDots(quantity, c), get_random_color());
 }
