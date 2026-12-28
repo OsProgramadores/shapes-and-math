@@ -46,8 +46,8 @@ describe('UI Utilities (ui.js)', () => {
     it('updates status badge, active nav buttons, empty state, and HUD metrics', () => {
       document.body.innerHTML = `
         <div id="statusBadge" data-status="idle"><span id="statusText">Idle</span></div>
-        <button id="button1"></button>
-        <button id="button13"></button>
+        <button id="drawPathButton"></button>
+        <button id="fourierButton"></button>
         <div id="canvasEmptyState"></div>
         <span id="hudDimensions"></span>
         <span id="hudMode"></span>
@@ -57,11 +57,11 @@ describe('UI Utilities (ui.js)', () => {
       expect(document.getElementById('statusBadge').getAttribute('data-status')).toBe('running');
       expect(document.getElementById('statusText').textContent).toBe('Fourier Epicycles · Running');
 
-      setActiveNavButton('button13', true);
-      expect(document.getElementById('button13').classList.contains('is-active')).toBe(true);
-      expect(document.getElementById('button13').classList.contains('is-running')).toBe(true);
-      expect(document.getElementById('button13').getAttribute('aria-pressed')).toBe('true');
-      expect(document.getElementById('button1').classList.contains('is-active')).toBe(false);
+      setActiveNavButton('fourierButton', true);
+      expect(document.getElementById('fourierButton').classList.contains('is-active')).toBe(true);
+      expect(document.getElementById('fourierButton').classList.contains('is-running')).toBe(true);
+      expect(document.getElementById('fourierButton').getAttribute('aria-pressed')).toBe('true');
+      expect(document.getElementById('drawPathButton').classList.contains('is-active')).toBe(false);
 
       setEmptyStateVisible(false);
       expect(document.getElementById('canvasEmptyState').classList.contains('is-hidden')).toBe(true);
@@ -106,31 +106,31 @@ describe('UI Utilities (ui.js)', () => {
 
     it('manages enabled/disabled and stop/resume modes on action buttons', () => {
       document.body.innerHTML = `
-        <button id="button8"></button>
-        <button id="button9"><span id="stopResumeLabel">Stop</span></button>
+        <button id="clearCanvasButton"></button>
+        <button id="stopResumeButton"><span id="stopResumeLabel">Stop</span></button>
         <button id="buttonSave"></button>
       `;
 
       updateActionButtons({ hasContent: false, canStopResume: false, isPaused: false });
-      expect(document.getElementById('button8').disabled).toBe(true);
-      expect(document.getElementById('button9').disabled).toBe(true);
+      expect(document.getElementById('clearCanvasButton').disabled).toBe(true);
+      expect(document.getElementById('stopResumeButton').disabled).toBe(true);
       expect(document.getElementById('buttonSave').disabled).toBe(true);
 
       updateActionButtons({ hasContent: true, canStopResume: true, isPaused: true });
-      expect(document.getElementById('button8').disabled).toBe(false);
-      expect(document.getElementById('button9').disabled).toBe(false);
-      expect(document.getElementById('button9').getAttribute('data-mode')).toBe('resume');
+      expect(document.getElementById('clearCanvasButton').disabled).toBe(false);
+      expect(document.getElementById('stopResumeButton').disabled).toBe(false);
+      expect(document.getElementById('stopResumeButton').getAttribute('data-mode')).toBe('resume');
       expect(document.getElementById('stopResumeLabel').textContent).toBe('Resume');
       expect(document.getElementById('buttonSave').disabled).toBe(false);
     });
 
     it('wires quick-start pills to trigger their target visualization buttons', () => {
       document.body.innerHTML = `
-        <button id="button10"></button>
-        <button class="quick-pill" data-trigger-button="button10">Try Fractal</button>
+        <button id="fractalTreeButton"></button>
+        <button class="quick-pill" data-trigger-button="fractalTreeButton">Try Fractal</button>
       `;
       const targetClick = jest.fn();
-      document.getElementById('button10').addEventListener('click', targetClick);
+      document.getElementById('fractalTreeButton').addEventListener('click', targetClick);
 
       initializeQuickStartPills();
       document.querySelector('.quick-pill').click();
