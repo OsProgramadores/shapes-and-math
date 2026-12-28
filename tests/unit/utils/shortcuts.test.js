@@ -35,14 +35,14 @@ describe('Keyboard Shortcuts Controller', () => {
       shortcutsModal: createMockElement(),
       shortcutsBtn: createMockElement(),
       shortcutsCloseBtn: createMockElement(),
-      button1: createMockElement(),
-      button6: createMockElement(),
-      button7: createMockElement(),
-      button10: createMockElement(),
-      button11: createMockElement(),
-      button12: createMockElement(),
-      button8: createMockElement(),
-      button9: createMockElement(),
+      drawPathButton: createMockElement(),
+      lorenzButton: createMockElement(),
+      torusButton: createMockElement(),
+      fractalTreeButton: createMockElement(),
+      bezierButton: createMockElement(),
+      spirographButton: createMockElement(),
+      clearCanvasButton: createMockElement(),
+      stopResumeButton: createMockElement(),
       buttonSave: createMockElement(),
     };
 
@@ -80,25 +80,25 @@ describe('Keyboard Shortcuts Controller', () => {
     initializeKeyboardShortcuts({ toggleTheme, toggleLearnDrawer });
 
     press('1');
-    expect(elements.button1.click).toHaveBeenCalledTimes(1);
+    expect(elements.drawPathButton.click).toHaveBeenCalledTimes(1);
 
     press('7');
-    expect(elements.button7.click).toHaveBeenCalledTimes(1);
+    expect(elements.torusButton.click).toHaveBeenCalledTimes(1);
 
     press('8');
-    expect(elements.button10.click).toHaveBeenCalledTimes(1);
+    expect(elements.fractalTreeButton.click).toHaveBeenCalledTimes(1);
 
     press('9');
-    expect(elements.button11.click).toHaveBeenCalledTimes(1);
+    expect(elements.bezierButton.click).toHaveBeenCalledTimes(1);
 
     press('0');
-    expect(elements.button12.click).toHaveBeenCalledTimes(1);
+    expect(elements.spirographButton.click).toHaveBeenCalledTimes(1);
 
     press(' ');
-    expect(elements.button9.click).toHaveBeenCalledTimes(1);
+    expect(elements.stopResumeButton.click).toHaveBeenCalledTimes(1);
 
     press('c');
-    expect(elements.button8.click).toHaveBeenCalledTimes(1);
+    expect(elements.clearCanvasButton.click).toHaveBeenCalledTimes(1);
 
     press('s');
     expect(elements.buttonSave.click).toHaveBeenCalledTimes(1);
@@ -121,7 +121,7 @@ describe('Keyboard Shortcuts Controller', () => {
 
     // Shortcuts other than ? / Escape are ignored while modal is open
     press('1');
-    expect(elements.button1.click).not.toHaveBeenCalled();
+    expect(elements.drawPathButton.click).not.toHaveBeenCalled();
 
     press('Escape');
     expect(controller.isModalOpen()).toBe(false);
@@ -129,8 +129,8 @@ describe('Keyboard Shortcuts Controller', () => {
   });
 
   it('ignores shortcuts when modifier keys are held, typing in text inputs, or buttons are disabled', () => {
-    elements.button8.disabled = true;
-    elements.button9.disabled = true;
+    elements.clearCanvasButton.disabled = true;
+    elements.stopResumeButton.disabled = true;
     initializeKeyboardShortcuts({ toggleTheme, toggleLearnDrawer });
 
     press('c', { ctrlKey: true });
@@ -140,8 +140,8 @@ describe('Keyboard Shortcuts Controller', () => {
     press(' ');
     press(' ', { target: { tagName: 'BUTTON' } });
 
-    expect(elements.button8.click).not.toHaveBeenCalled();
-    expect(elements.button9.click).not.toHaveBeenCalled();
+    expect(elements.clearCanvasButton.click).not.toHaveBeenCalled();
+    expect(elements.stopResumeButton.click).not.toHaveBeenCalled();
     expect(elements.buttonSave.click).not.toHaveBeenCalled();
     expect(toggleTheme).not.toHaveBeenCalled();
   });
