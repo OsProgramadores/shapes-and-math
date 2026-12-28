@@ -68,7 +68,7 @@ import { updateLearnDrawerContent } from './utils/learnDrawer.js';
 // Animation function registry with metadata for context-aware UI controls
 const ANIMATION_FUNCTIONS = {
   drawPath: {
-    buttonId: 'button1',
+    buttonId: 'drawPathButton',
     start: drawPath,
     stop: null,
     resume: null,
@@ -78,7 +78,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'vertices',
   },
   drawConnection: {
-    buttonId: 'button2',
+    buttonId: 'connectionsButton',
     start: drawConnection,
     stop: null,
     resume: null,
@@ -88,7 +88,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'vertices',
   },
   drawRand: {
-    buttonId: 'button3',
+    buttonId: 'randomShapesButton',
     start: drawRand,
     stop: stopRand,
     resume: resumeRand,
@@ -100,7 +100,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'interval',
   },
   drawStick: {
-    buttonId: 'button4',
+    buttonId: 'stickFiguresButton',
     start: drawStick,
     stop: stopStick,
     resume: resumeStick,
@@ -112,7 +112,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'interval',
   },
   drawBoxes: {
-    buttonId: 'button5',
+    buttonId: 'boxesButton',
     start: drawBoxes,
     stop: stopBoxes,
     resume: resumeBoxes,
@@ -124,7 +124,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'interval',
   },
   drawLorenz: {
-    buttonId: 'button6',
+    buttonId: 'lorenzButton',
     start: drawLorenz,
     stop: stopLorenz,
     resume: resumeLorenz,
@@ -134,7 +134,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'lorenz',
   },
   torusDraw: {
-    buttonId: 'button7',
+    buttonId: 'torusButton',
     start: torusDraw,
     stop: torusStop,
     resume: torusDraw,
@@ -144,7 +144,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'torus',
   },
   drawFractalTree: {
-    buttonId: 'button10',
+    buttonId: 'fractalTreeButton',
     start: drawFractalTree,
     stop: stopFractalTree,
     resume: resumeFractalTree,
@@ -154,7 +154,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'fractal',
   },
   drawBezierCurve: {
-    buttonId: 'button11',
+    buttonId: 'bezierButton',
     start: drawBezierCurve,
     stop: stopBezierCurve,
     teardown: teardownBezierCurve,
@@ -165,7 +165,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'bezier',
   },
   drawSpirograph: {
-    buttonId: 'button12',
+    buttonId: 'spirographButton',
     start: drawSpirograph,
     stop: stopSpirograph,
     resume: resumeSpirograph,
@@ -175,7 +175,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'spirograph',
   },
   drawFourier: {
-    buttonId: 'button13',
+    buttonId: 'fourierButton',
     start: drawFourier,
     stop: stopFourier,
     resume: resumeFourier,
@@ -185,7 +185,7 @@ const ANIMATION_FUNCTIONS = {
     paramPanel: 'fourier',
   },
   drawFractalSet: {
-    buttonId: 'button14',
+    buttonId: 'fractalSetButton',
     start: drawFractalSet,
     stop: stopFractalSet,
     teardown: teardownFractalSet,
@@ -198,18 +198,18 @@ const ANIMATION_FUNCTIONS = {
 };
 
 const BUTTON_MAP = {
-  button1: 'drawPath',
-  button2: 'drawConnection',
-  button3: 'drawRand',
-  button4: 'drawStick',
-  button5: 'drawBoxes',
-  button6: 'drawLorenz',
-  button7: 'torusDraw',
-  button10: 'drawFractalTree',
-  button11: 'drawBezierCurve',
-  button12: 'drawSpirograph',
-  button13: 'drawFourier',
-  button14: 'drawFractalSet',
+  drawPathButton: 'drawPath',
+  connectionsButton: 'drawConnection',
+  randomShapesButton: 'drawRand',
+  stickFiguresButton: 'drawStick',
+  boxesButton: 'drawBoxes',
+  lorenzButton: 'drawLorenz',
+  torusButton: 'torusDraw',
+  fractalTreeButton: 'drawFractalTree',
+  bezierButton: 'drawBezierCurve',
+  spirographButton: 'drawSpirograph',
+  fourierButton: 'drawFourier',
+  fractalSetButton: 'drawFractalSet',
 };
 
 let activeFuncName = null;
@@ -411,7 +411,7 @@ const setupParameterControls = () => {
     const next = randomizeSpirograph();
     syncSpiroParamSliders(next);
     isPaused = false;
-    setActiveNavButton('button12', true);
+    setActiveNavButton('spirographButton', true);
     updateStatusBadge('running', 'Spirograph · Running');
     updateCanvasHudMode('requestAnimationFrame');
     updateActionButtons({ hasContent: true, canStopResume: true, isPaused: false });
@@ -477,7 +477,7 @@ const setupParameterControls = () => {
 
     if (activeFuncName === 'drawFractalSet') {
       isPaused = !isJulia;
-      setActiveNavButton('button14', isJulia);
+      setActiveNavButton('fractalSetButton', isJulia);
       updateStatusBadge(isJulia ? 'running' : 'static', isJulia ? 'Julia Set · Running' : 'Mandelbrot · Static');
       updateActionButtons({ hasContent: true, canStopResume: isJulia, isPaused: false });
     }
@@ -496,7 +496,7 @@ const setupParameterControls = () => {
   const pauseJuliaAfterManualEdit = () => {
     if (activeFuncName !== 'drawFractalSet') return;
     isPaused = true;
-    setActiveNavButton('button14', false);
+    setActiveNavButton('fractalSetButton', false);
     updateStatusBadge('paused', 'Julia Set · Paused');
     updateActionButtons({ hasContent: true, canStopResume: true, isPaused: true });
   };
@@ -678,7 +678,7 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
   });
 
   // Clear Canvas Button (Button 8)
-  const buttonClear = document.getElementById('button8');
+  const buttonClear = document.getElementById('clearCanvasButton');
   if (buttonClear) {
     buttonClear.addEventListener('click', () => {
       console.log('Clear canvas button clicked');
@@ -698,7 +698,7 @@ export const setupButtonListeners = (clear, setLastFunc = setLastFunction, optio
   }
 
   // Stop / Resume Animation Button (Button 9)
-  const buttonStop = document.getElementById('button9');
+  const buttonStop = document.getElementById('stopResumeButton');
   if (buttonStop) {
     buttonStop.addEventListener('click', (e) => {
       e.preventDefault();
