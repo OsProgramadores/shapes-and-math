@@ -56,18 +56,18 @@ export const updateStatusBadge = (status, label) => {
 };
 
 const VIZ_BUTTON_IDS = [
-  'button1',
-  'button2',
-  'button3',
-  'button4',
-  'button5',
-  'button6',
-  'button7',
-  'button10',
-  'button11',
-  'button12',
-  'button13',
-  'button14',
+  'drawPathButton',
+  'connectionsButton',
+  'randomShapesButton',
+  'stickFiguresButton',
+  'boxesButton',
+  'lorenzButton',
+  'torusButton',
+  'fractalTreeButton',
+  'bezierButton',
+  'spirographButton',
+  'fourierButton',
+  'fractalSetButton',
 ];
 
 /**
@@ -157,8 +157,8 @@ export const showParameterPanel = (panelType, titleSuffix = null) => {
  * @param {{ hasContent: boolean, canStopResume: boolean, isPaused?: boolean }} state
  */
 export const updateActionButtons = ({ hasContent, canStopResume, isPaused = false }) => {
-  const clearBtn = document.getElementById('button8');
-  const stopBtn = document.getElementById('button9');
+  const clearBtn = document.getElementById('clearCanvasButton');
+  const stopBtn = document.getElementById('stopResumeButton');
   const stopLabel = document.getElementById('stopResumeLabel');
   const saveBtn = document.getElementById('buttonSave');
 
