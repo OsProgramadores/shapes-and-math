@@ -108,16 +108,16 @@ export const initializeKeyboardShortcuts = ({
     if (modalOpen) return;
 
     const SHORTCUT_VIZ_MAP = {
-      1: 'button1',
-      2: 'button2',
-      3: 'button3',
-      4: 'button4',
-      5: 'button5',
-      6: 'button6',
-      7: 'button7',
-      8: 'button10',
-      9: 'button11',
-      0: 'button12',
+      1: 'drawPathButton',
+      2: 'connectionsButton',
+      3: 'randomShapesButton',
+      4: 'stickFiguresButton',
+      5: 'boxesButton',
+      6: 'lorenzButton',
+      7: 'torusButton',
+      8: 'fractalTreeButton',
+      9: 'bezierButton',
+      0: 'spirographButton',
     };
 
     if (SHORTCUT_VIZ_MAP[key]) {
@@ -128,7 +128,7 @@ export const initializeKeyboardShortcuts = ({
 
     if (key === ' ' || e.code === 'Space') {
       if (isNativeInteractiveTarget(e.target)) return;
-      const stopBtn = document.getElementById('button9');
+      const stopBtn = document.getElementById('stopResumeButton');
       if (stopBtn && !stopBtn.disabled) {
         e.preventDefault?.();
         stopBtn.click();
@@ -139,7 +139,7 @@ export const initializeKeyboardShortcuts = ({
     const lower = key.toLowerCase();
     if (lower === 'c') {
       e.preventDefault?.();
-      clickIfEnabled('button8');
+      clickIfEnabled('clearCanvasButton');
     } else if (lower === 'd') {
       e.preventDefault?.();
       toggleTheme();

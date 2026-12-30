@@ -30,7 +30,7 @@ describe('App & ButtonHandlers Integration', () => {
 
   afterEach(() => {
     // Stop any running timers/rAF before leaving each test
-    document.getElementById('button8')?.click();
+    document.getElementById('clearCanvasButton')?.click();
     jest.useRealTimers();
     jest.restoreAllMocks();
   });
@@ -44,8 +44,8 @@ describe('App & ButtonHandlers Integration', () => {
     expect(document.getElementById('hudDimensions').textContent).toBe('900 × 600 px');
     expect(document.getElementById('hudMode').textContent).toBe('Idle');
     expect(document.getElementById('statusText').textContent).toBe('Idle');
-    expect(document.getElementById('button8').disabled).toBe(true);
-    expect(document.getElementById('button9').disabled).toBe(true);
+    expect(document.getElementById('clearCanvasButton').disabled).toBe(true);
+    expect(document.getElementById('stopResumeButton').disabled).toBe(true);
     expect(document.getElementById('buttonSave').disabled).toBe(true);
   });
 
@@ -53,10 +53,10 @@ describe('App & ButtonHandlers Integration', () => {
     bootstrapAppDom();
 
     // 1. Draw Path + live vertices slider redraw
-    document.getElementById('button1').click();
+    document.getElementById('drawPathButton').click();
     expect(document.getElementById('statusText').textContent).toBe('Draw Path · Static');
-    expect(document.getElementById('button9').disabled).toBe(true);
-    expect(document.getElementById('button8').disabled).toBe(false);
+    expect(document.getElementById('stopResumeButton').disabled).toBe(true);
+    expect(document.getElementById('clearCanvasButton').disabled).toBe(false);
 
     const verticesSlider = document.getElementById('myRange');
     verticesSlider.value = '15';
@@ -65,7 +65,7 @@ describe('App & ButtonHandlers Integration', () => {
     expect(document.getElementById('sliderValue').textContent).toBe('15');
 
     // 2. Connections
-    document.getElementById('button2').click();
+    document.getElementById('connectionsButton').click();
     expect(document.getElementById('statusText').textContent).toBe('Connections · Static');
     verticesSlider.value = '6';
     verticesSlider.oninput();
@@ -74,9 +74,9 @@ describe('App & ButtonHandlers Integration', () => {
     // 3-5. Interval animations (Random Shapes, Stick Figures, Boxes) + interval slider
     const intervalSlider = document.getElementById('intervalRange');
     for (const [btnId, label] of [
-      ['button3', 'Random Shapes'],
-      ['button4', 'Stick Figures'],
-      ['button5', 'Boxes'],
+      ['randomShapesButton', 'Random Shapes'],
+      ['stickFiguresButton', 'Stick Figures'],
+      ['boxesButton', 'Boxes'],
     ]) {
       document.getElementById(btnId).click();
       expect(document.getElementById('statusText').textContent).toBe(`${label} · Running`);
@@ -88,7 +88,7 @@ describe('App & ButtonHandlers Integration', () => {
     }
 
     // 6. Lorenz Attractor + speed slider
-    document.getElementById('button6').click();
+    document.getElementById('lorenzButton').click();
     expect(document.getElementById('paramLorenz').classList.contains('is-hidden')).toBe(false);
     const lorenzSlider = document.getElementById('lorenzSpeedRange');
     lorenzSlider.value = '30';
@@ -97,7 +97,7 @@ describe('App & ButtonHandlers Integration', () => {
     jest.advanceTimersByTime(80);
 
     // 7. 3D Torus + detail & speed sliders
-    document.getElementById('button7').click();
+    document.getElementById('torusButton').click();
     expect(document.getElementById('paramTorus').classList.contains('is-hidden')).toBe(false);
     const torusDetail = document.getElementById('torusDetailRange');
     torusDetail.value = '12';
@@ -109,7 +109,7 @@ describe('App & ButtonHandlers Integration', () => {
     expect(document.getElementById('torusSpeedValue').textContent).toBe('2.0x');
 
     // 8. Fractal Tree + depth, angle, sway sliders
-    document.getElementById('button10').click();
+    document.getElementById('fractalTreeButton').click();
     expect(document.getElementById('paramFractal').classList.contains('is-hidden')).toBe(false);
     const fDepth = document.getElementById('fractalDepthRange');
     fDepth.value = '6';
@@ -125,7 +125,7 @@ describe('App & ButtonHandlers Integration', () => {
     expect(document.getElementById('fractalSwayValue').textContent).toBe('1.2x');
 
     // 9. Bézier Curves + Cubic/Quadratic toggle, t slider, speed slider, Reset Handles
-    document.getElementById('button11').click();
+    document.getElementById('bezierButton').click();
     jest.advanceTimersByTime(40);
     expect(document.getElementById('paramBezier').classList.contains('is-hidden')).toBe(false);
     document.getElementById('bezierQuadBtn').click();
@@ -142,7 +142,7 @@ describe('App & ButtonHandlers Integration', () => {
     document.getElementById('bezierResetBtn').click();
 
     // 10. Spirograph + R, r, d, speed sliders & Randomize Pattern
-    document.getElementById('button12').click();
+    document.getElementById('spirographButton').click();
     expect(document.getElementById('paramSpirograph').classList.contains('is-hidden')).toBe(false);
     const sOuter = document.getElementById('spiroOuterRange');
     sOuter.value = '180';
@@ -161,7 +161,7 @@ describe('App & ButtonHandlers Integration', () => {
     expect(document.getElementById('statusText').textContent).toBe('Spirograph · Running');
 
     // 11. Fourier Epicycles + Square/Sawtooth/Triangle toggles, Harmonics & Speed sliders
-    document.getElementById('button13').click();
+    document.getElementById('fourierButton').click();
     expect(document.getElementById('paramFourier').classList.contains('is-hidden')).toBe(false);
     document.getElementById('fourierSawBtn').click();
     document.getElementById('fourierTriBtn').click();
@@ -176,7 +176,7 @@ describe('App & ButtonHandlers Integration', () => {
     expect(document.getElementById('fourierSpeedValue').textContent).toBe('1.6x');
 
     // 12. Julia / Mandelbrot Fractals + type toggle, c_re/c_im/maxIter sliders, Preset, Reset View
-    document.getElementById('button14').click();
+    document.getElementById('fractalSetButton').click();
     expect(document.getElementById('paramFractalSet').classList.contains('is-hidden')).toBe(false);
     expect(document.getElementById('statusText').textContent).toBe('Julia Set · Running');
 
@@ -206,10 +206,10 @@ describe('App & ButtonHandlers Integration', () => {
     document.getElementById('fractalResetViewBtn').click();
 
     // Switch back to Fourier to test Stop -> Resume toggle on running animation
-    document.getElementById('button13').click();
+    document.getElementById('fourierButton').click();
 
     // Stop -> Resume toggle
-    const stopBtn = document.getElementById('button9');
+    const stopBtn = document.getElementById('stopResumeButton');
     stopBtn.click();
     expect(document.getElementById('statusText').textContent).toBe('Fourier Epicycles · Paused');
     expect(stopBtn.getAttribute('data-mode')).toBe('resume');
@@ -224,7 +224,7 @@ describe('App & ButtonHandlers Integration', () => {
     expect(anchorClickSpy).toHaveBeenCalledTimes(1);
 
     // Clear resets back to Idle
-    document.getElementById('button8').click();
+    document.getElementById('clearCanvasButton').click();
     expect(document.getElementById('statusText').textContent).toBe('Idle');
     expect(document.getElementById('canvasEmptyState').classList.contains('is-hidden')).toBe(false);
     expect(document.getElementById('learnTitle').textContent).toContain('Getting Started');
